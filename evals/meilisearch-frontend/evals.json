@@ -3,12 +3,12 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Add a search page to my React (Vite) app with a search box, genre filters and infinite scrolling results, backed by my Meilisearch movies index.",
+      "prompt": "Create a React (Vite) search page in this folder with a search box, genre filters and infinite scrolling results, backed by the movies index on my Meilisearch instance.",
       "expected_output": "Uses react-instantsearch with @meilisearch/instant-meilisearch, a search-only key from a VITE_ variable, RefinementList on genres, InfiniteHits with Highlight, and notes that genres must be filterable.",
       "files": [],
       "expectations": [
         "Uses @meilisearch/instant-meilisearch with react-instantsearch",
-        "Uses a search-only key or tenant token, never the master or admin key",
+        "The browser code uses a search-only key or a tenant token, never the master key or an admin key",
         "Adds a facet filter component for genres",
         "States that genres must be in filterableAttributes, configured from the server side",
         "Renders highlights with the Highlight component or sanitized output"

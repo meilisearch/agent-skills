@@ -28,7 +28,7 @@
     },
     {
       "id": 3,
-      "prompt": "Build a chat assistant that answers customer questions using our Meilisearch help-center index. We use OpenAI.",
+      "prompt": "Build a chat assistant that answers customer questions using our Meilisearch help-center index. We use OpenAI. If Meilisearch can handle the retrieval and the LLM call itself, we'd rather use that than write our own RAG pipeline.",
       "expected_output": "Enables the chatCompletions experimental feature, configures the index chat setting with a description, configures a chat workspace with the OpenAI source, and calls /chats/{workspace}/chat/completions with streaming through an OpenAI-compatible client and a key that has chatCompletions.",
       "files": [],
       "expectations": [

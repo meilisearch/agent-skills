@@ -3,27 +3,28 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "I have a products.json file with about 50,000 products. Each one has sku, name, description, brand, price and in_stock. Write a Node.js script that loads it into my Meilisearch instance so I can search by text, filter by brand and in_stock, and sort by price.",
-      "expected_output": "A script that creates the index with sku as primary key, configures searchable, filterable and sortable attributes before importing, imports in batches, waits for the tasks and checks for failures, and reads the URL and key from the environment.",
+      "prompt": "Our nightly Python job imports 8 million products into Meilisearch. It sends 1,000 documents per request and calls wait_for_task after each request, and the import takes hours. Users search on name and brand only, filter by exact brand and by price range, and sort by price. They press Enter to search, so we don't need results while typing. How do we make the import faster?",
+      "expected_output": "Send all batches first and wait at the end, use larger batches below the 100 MB payload limit, configure settings once before the import, restrict searchableAttributes to name and brand, use the detailed filterableAttributes form to turn off comparison on brand and facet search where unused, and disable prefixSearch.",
       "files": [],
       "expectations": [
-        "Sets the primary key to sku explicitly",
-        "Adds brand and in_stock to filterableAttributes and price to sortableAttributes",
-        "Updates settings before importing the documents",
-        "Splits the import into batches instead of sending one 50,000-document request",
-        "Waits for the tasks to finish and checks for a failed status",
-        "Reads the Meilisearch URL and API key from environment variables instead of hardcoding them"
+        "Enqueues all batches first and waits for the tasks at the end, instead of waiting after each request",
+        "Uses larger batches and keeps each request under the 100 MB payload limit",
+        "Configures the settings once, before importing the documents",
+        "Restricts searchableAttributes to name and brand",
+        "Turns off filter or facet features that are not needed, using the detailed filterableAttributes form or the facetSearch setting",
+        "Sets prefixSearch to disabled"
       ]
     },
     {
       "id": 2,
-      "prompt": "My Meilisearch search with filter \"category = shoes\" returns an error saying the attribute is not filterable. I just added the documents. What is wrong and how do I fix it?",
-      "expected_output": "Explains that category must be in filterableAttributes, shows how to update the setting, and says to wait for the settings task before searching again.",
+      "prompt": "I called addDocuments on my Meilisearch products index and got a 202 response, but search returns nothing and GET /indexes/products/stats says numberOfDocuments is 0. Each document is one product variant and looks like {\"product_id\": \"p-19\", \"variant_id\": \"p-19-red-m\", \"name\": \"Linen shirt\", \"price\": 49}. What is going on?",
+      "expected_output": "The 202 only means the task was enqueued. The task failed: primary key inference found two candidates (product_id and variant_id) and failed with index_primary_key_multiple_candidates_found. Check the task error, then set primaryKey to variant_id explicitly.",
       "files": [],
       "expectations": [
-        "Explains that category must be listed in filterableAttributes",
-        "Shows a settings update that adds category to filterableAttributes",
-        "Says the settings update is asynchronous and must finish before the filter works"
+        "Explains that a 202 response only means the task was enqueued, not that the documents were stored",
+        "Tells the user to read the task status and error, for example with GET /tasks or GET /tasks/{taskUid}",
+        "Identifies that product_id and variant_id both end in id, so primary key inference fails because of several candidates",
+        "Fixes it by setting the primary key explicitly to variant_id"
       ]
     },
     {
@@ -37,6 +38,31 @@
         "Makes the customer identifier attribute filterable",
         "Sets an expiration on the token",
         "Does not put the master key or an admin key in browser code"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "I run Meilisearch 1.60 on my own server. I want Claude Code to search my indexes through MCP. How do I set it up?",
+      "expected_output": "Use the built-in MCP server at /mcp: enable the mcpRoute experimental feature, create a dedicated key with only indexes.get, documents.get and search, and register the server in Claude Code with HTTP transport and an Authorization Bearer header.",
+      "files": [],
+      "expectations": [
+        "Uses the MCP server built into Meilisearch at the /mcp route, instead of installing a separate MCP server package",
+        "Enables the mcpRoute experimental feature",
+        "Creates a dedicated API key limited to read actions such as search, indexes.get and documents.get, instead of using the master key or an admin key",
+        "Registers the server in Claude Code with the HTTP transport and an Authorization: Bearer header"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Our live Meilisearch index products uses id as its primary key. We need sku to be the primary key instead. Search must keep working during the change. How do we do it?",
+      "expected_output": "The primary key cannot change while the index holds documents. Create a new index with primaryKey sku and the same settings, import all documents, wait for the tasks, swap the indexes with POST /swap-indexes, then delete the index that now holds the old data.",
+      "files": [],
+      "expectations": [
+        "States that the primary key cannot be changed while the index holds documents",
+        "Creates a new index with sku as primary key and applies the same settings before importing",
+        "Waits for the import tasks to succeed before switching",
+        "Swaps the two indexes with the swap-indexes route or the SDK swap method, so clients keep using the products index name",
+        "Deletes the index holding the old data after the swap"
       ]
     }
   ]

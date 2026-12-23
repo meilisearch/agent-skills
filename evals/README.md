@@ -15,33 +15,43 @@ The evals live outside `skills/` so they are not installed with the skills.
 
 ## Running them
 
-The goal is to compare an agent **with** the skill and **without** it on the same prompts, then grade each answer against `expectations`.
-
-With Claude Code and the skill-creator skill installed, ask:
-
-```text
-Run the evals in evals/meilisearch/evals.json against skills/meilisearch, with and without the skill, and grade them.
-```
-
-Manual run with Claude Code in headless mode, from the repository root:
+The runner compares an agent **with** the skills and **without** them on the same prompts, then grades each answer against `expectations`. It needs Node.js 22 or later and a logged-in [Claude Code](https://code.claude.com/docs/en/overview) CLI.
 
 ```bash
-PROMPT="$(jq -r '.evals[0].prompt' evals/meilisearch/evals.json)"
-RUN="$(mktemp -d)"
-mkdir -p "$RUN/without" "$RUN/with/.claude/skills"
-cp -r skills/meilisearch "$RUN/with/.claude/skills/"
-
-(cd "$RUN/without" && claude -p "$PROMPT" > ../without-skill.md)
-(cd "$RUN/with" && claude -p "$PROMPT" > ../with-skill.md)
-echo "Answers in $RUN"
+npm run evals -- --skill meilisearch-cloud --runs 3
 ```
 
-Skills installed in `~/.claude/skills` or through plugins also load in both runs. Disable them first for a clean comparison.
+| Option | Default | Effect |
+|---|---|---|
+| `--skill <name>` | all skills | Run one skill's evals. Repeat for several. |
+| `--runs <n>` | `3` | Runs per eval and configuration. Answers vary, so one run is not enough. |
+| `--model <id>` | `sonnet` | Model for the agent. |
+| `--grader-model <id>` | same as `--model` | Model for grading. |
+| `--concurrency <n>` | `4` | Sessions running at once. |
+| `--allow-web` | off | Gives both configurations `WebFetch` and `WebSearch`. |
+| `--out <dir>` | a new folder in the system temp directory | Output folder. Pass an earlier one to resume: finished runs and gradings are reused while the prompt, model, expectations and skill files are unchanged. |
 
-Then check each answer against the `expectations` list.
+The report is printed and saved as `report.md` in the output folder, next to `results.json` and one folder per run with the transcript, the files the agent wrote and the grading.
+
+How a run is isolated:
+
+- Each run is a headless `claude -p` session in its own empty folder outside the repository, so the agent cannot read `skills/` from disk.
+- `--setting-sources project` and `--strict-mcp-config` keep user settings, plugins, user skills and MCP servers out of the session.
+- "With" runs get every skill from `skills/` in `.claude/skills`, as the plugin installs them, so the agent also has to pick the right one.
+- The agent has file tools only: no shell, and no network unless `--allow-web` is set.
+
+How grading works:
+
+- A separate session grades each answer and the files the agent wrote. It does not know which configuration produced the answer.
+- Each expectation passes only with quoted evidence.
+- Read the failing verdicts in `grading.json` before acting on a score. A strict grader or an ambiguous expectation can fail a valid answer.
+
+A full run of every skill costs a few US dollars with Sonnet.
 
 ## Writing good evals
 
 - Write prompts the way users ask, including vague ones.
+- The agent starts in an empty folder and cannot ask follow-up questions. Make the prompt self-contained, for example "create a page in this folder" instead of "add a page to my app".
 - Make each expectation a single statement that can be checked as true or false.
-- Cover the mistakes agents make without the skill. Those are the reason the skill exists.
+- Do not require one design when several are valid. Say in the prompt what the user wants, or accept each valid option in the expectation.
+- Cover the mistakes agents make without the skill. Those are the reason the skill exists. An eval that passes as often without the skill as with it measures nothing: replace it with a harder case.
