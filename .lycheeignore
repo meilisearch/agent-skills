@@ -1,0 +1,7 @@
+# Placeholders and endpoints that need authentication
+^https?://localhost
+<your-host>
+your-host
+^https://api\.example\.com
+^https://api\.meilisearch\.com
+^https://cloud\.meilisearch\.com/oauth

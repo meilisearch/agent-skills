@@ -1,0 +1,118 @@
+---
+name: meilisearch
+description: Build and debug search with Meilisearch. Covers creating indexes, adding and updating documents, waiting for asynchronous tasks, index settings (searchable, filterable, sortable and displayed attributes, ranking rules, synonyms, typo tolerance), searching with filters, facets, sorting, pagination and geosearch, multi-search and federated search, API keys and tenant tokens, and connecting AI agents through the Meilisearch MCP server. Use whenever code, configuration or questions involve Meilisearch, a Meilisearch SDK (JavaScript, Python, PHP, Ruby, Go, Rust, Java, .NET, Swift, Dart) or the Meilisearch REST API, including "add search" requests in a project that already uses Meilisearch.
+license: MIT
+metadata:
+  author: meilisearch
+  meilisearch-version: "1.60"
+---
+
+# Meilisearch
+
+Meilisearch is a search engine with a REST API. A self-hosted instance listens on `http://localhost:7700` by default. A Meilisearch Cloud project has its own URL. Every request except `GET /health` needs `Authorization: Bearer <key>` once a master key is set.
+
+## Rules that always apply
+
+1. **Writes are asynchronous.** Creating an index, adding documents and updating settings all return `202` with a `taskUid`. The change is not visible until the task status is `succeeded`. Wait for the task before searching, before reporting success, and in tests. A failed task does not produce an HTTP error, so check the task's `status` and `error`.
+2. **Declare attributes before filtering or sorting.** `filter`, `facets` and facet search work only on attributes listed in `filterableAttributes`. `sort` works only on attributes listed in `sortableAttributes`. Both lists start empty.
+3. **Never send the master key or an admin key to a browser or mobile app.** Front ends get a key that has only the `search` action, or a tenant token generated on the server. See [references/security.md](references/security.md).
+4. **Configure settings before the first large import.** Changing searchable, filterable or sortable attributes, or embedders, re-indexes every document. On a large index that takes minutes. Send all settings in one `PATCH /indexes/{index_uid}/settings` call.
+5. **Set the primary key explicitly.** Pass `primaryKey` when creating the index or with the first import. Inference picks the first field whose name ends in `id`, and the task fails when there are zero or several candidates. The primary key cannot change while the index holds documents. Values must be integers or strings made of `a-z A-Z 0-9 - _`.
+6. **Check the version when behavior differs.** Call `GET /version`. These instructions target Meilisearch 1.60. For anything not covered here, read the current docs (see the end of this file).
+
+## Typical workflow
+
+| Step | REST call |
+|---|---|
+| 1. Create the index with a primary key | `POST /indexes` with `{"uid": "movies", "primaryKey": "id"}` |
+| 2. Configure settings | `PATCH /indexes/movies/settings` |
+| 3. Add documents in batches | `POST /indexes/movies/documents` |
+| 4. Wait for the tasks | `GET /tasks/{taskUid}` until `status` is `succeeded` or `failed` |
+| 5. Search | `POST /indexes/movies/search` |
+
+JavaScript (`npm i meilisearch`):
+
+```js
+import { Meilisearch } from "meilisearch";
+
+const client = new Meilisearch({
+  host: process.env.MEILISEARCH_URL,
+  apiKey: process.env.MEILISEARCH_ADMIN_KEY, // server side only
+});
+const index = client.index("movies");
+
+let task = await index
+  .updateSettings({
+    searchableAttributes: ["title", "overview"],
+    filterableAttributes: ["genres", "year"],
+    sortableAttributes: ["year"],
+  })
+  .waitTask();
+if (task.status === "failed") throw new Error(task.error?.message);
+
+task = await index.addDocuments(movies, { primaryKey: "id" }).waitTask();
+if (task.status === "failed") throw new Error(task.error?.message);
+
+const results = await index.search("star wars", {
+  filter: 'genres = "Science Fiction" AND year >= 1980',
+  sort: ["year:desc"],
+  facets: ["genres"],
+});
+```
+
+Python (`pip install meilisearch`):
+
+```python
+import os
+import meilisearch
+
+client = meilisearch.Client(os.environ["MEILISEARCH_URL"], os.environ["MEILISEARCH_ADMIN_KEY"])
+index = client.index("movies")
+
+task = index.update_settings({
+    "searchableAttributes": ["title", "overview"],
+    "filterableAttributes": ["genres", "year"],
+    "sortableAttributes": ["year"],
+})
+client.wait_for_task(task.task_uid, timeout_in_ms=60_000)
+
+task = index.add_documents(movies, primary_key="id")
+done = client.wait_for_task(task.task_uid, timeout_in_ms=600_000)
+if done.status == "failed":
+    raise RuntimeError(done.error)
+
+results = index.search("star wars", {
+    "filter": 'genres = "Science Fiction" AND year >= 1980',
+    "sort": ["year:desc"],
+    "facets": ["genres"],
+})
+```
+
+`wait_for_task` in Python times out after 5 seconds by default. Raise `timeout_in_ms` for imports and settings changes.
+
+Other SDKs follow the same steps. Look up their method names in the docs instead of guessing.
+
+## When search results look wrong
+
+1. **Did the write succeed?** Call `GET /tasks?indexUids=movies&statuses=failed` and read `error.code` and `error.message`.
+2. **Are the documents there?** Call `GET /indexes/movies/stats` and check `numberOfDocuments`.
+3. **Is there a filter or sort error?** The attribute is probably missing from `filterableAttributes` or `sortableAttributes`. Add it and wait for the task.
+4. **Is the ranking unexpected?** Search with `"showRankingScoreDetails": true` to see how each ranking rule scored each hit, then adjust `searchableAttributes` order or `rankingRules`. See [references/settings.md](references/settings.md).
+5. **Are hit counts too low?** `estimatedTotalHits` is approximate. `offset + limit` cannot exceed `pagination.maxTotalHits` (1000 by default).
+
+## Reference files
+
+Read only the one the task needs:
+
+- [references/indexing.md](references/indexing.md): documents, primary keys, batching, partial updates, deletes, tasks, zero-downtime reindexing
+- [references/search.md](references/search.md): search parameters, pagination, filter syntax, facets, sorting, geosearch, multi-search and federated search
+- [references/settings.md](references/settings.md): every index setting with its default, ranking rules, typo tolerance, synonyms
+- [references/security.md](references/security.md): master key, API keys, tenant tokens, multi-tenancy
+- [references/mcp.md](references/mcp.md): connecting an AI agent to an instance through the built-in MCP server
+
+Related skills, if installed: `meilisearch-ai-search` (semantic, hybrid and chat search), `meilisearch-frontend` (search UIs), `meilisearch-cloud` (managing Cloud projects).
+
+## Current documentation
+
+- Index of all pages: https://www.meilisearch.com/docs/llms.txt
+- Every docs page is also available as Markdown: add `.md` to its URL, for example https://www.meilisearch.com/docs/reference/api/search.md

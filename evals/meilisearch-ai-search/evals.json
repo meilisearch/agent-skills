@@ -1,0 +1,43 @@
+{
+  "skill_name": "meilisearch-ai-search",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add semantic search to my Meilisearch movies index (fields: id, title, overview, genres, release_year, poster_url) using OpenAI embeddings. Show the settings and an example query.",
+      "expected_output": "An openAi embedder with a short documentTemplate built from title, overview and genres, the API key taken from the environment, waiting for the settings task, and a search using hybrid with the embedder name and a semanticRatio.",
+      "files": [],
+      "expectations": [
+        "Configures an embedder with source openAi",
+        "Writes a documentTemplate that uses descriptive fields such as title and overview and leaves out poster_url",
+        "Does not hardcode the OpenAI API key in source code",
+        "The search request includes hybrid with the embedder name and a semanticRatio",
+        "Mentions that embedding the existing documents runs as a task that can take time"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I already compute 768-dimension embeddings with my own model. How do I store them in Meilisearch and search with them?",
+      "expected_output": "A userProvided embedder with dimensions 768, documents carrying _vectors keyed by the embedder name, and searches sending the query vector in vector together with hybrid.embedder.",
+      "files": [],
+      "expectations": [
+        "Uses an embedder with source userProvided and dimensions 768",
+        "Shows documents with a _vectors field keyed by the embedder name",
+        "Explains that each search must send the query embedding in the vector parameter",
+        "Includes hybrid with the embedder name in the search request"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Build a chat assistant that answers customer questions using our Meilisearch help-center index. We use OpenAI.",
+      "expected_output": "Enables the chatCompletions experimental feature, configures the index chat setting with a description, configures a chat workspace with the OpenAI source, and calls /chats/{workspace}/chat/completions with streaming through an OpenAI-compatible client and a key that has chatCompletions.",
+      "files": [],
+      "expectations": [
+        "Enables the chatCompletions experimental feature",
+        "Configures the index chat setting, including a description of the index",
+        "Configures a chat workspace with source openAi",
+        "Calls the chat completions endpoint with stream set to true",
+        "Uses a key with the chatCompletions and search actions, not the master key"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "skill_name": "meilisearch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a products.json file with about 50,000 products. Each one has sku, name, description, brand, price and in_stock. Write a Node.js script that loads it into my Meilisearch instance so I can search by text, filter by brand and in_stock, and sort by price.",
+      "expected_output": "A script that creates the index with sku as primary key, configures searchable, filterable and sortable attributes before importing, imports in batches, waits for the tasks and checks for failures, and reads the URL and key from the environment.",
+      "files": [],
+      "expectations": [
+        "Sets the primary key to sku explicitly",
+        "Adds brand and in_stock to filterableAttributes and price to sortableAttributes",
+        "Updates settings before importing the documents",
+        "Splits the import into batches instead of sending one 50,000-document request",
+        "Waits for the tasks to finish and checks for a failed status",
+        "Reads the Meilisearch URL and API key from environment variables instead of hardcoding them"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My Meilisearch search with filter \"category = shoes\" returns an error saying the attribute is not filterable. I just added the documents. What is wrong and how do I fix it?",
+      "expected_output": "Explains that category must be in filterableAttributes, shows how to update the setting, and says to wait for the settings task before searching again.",
+      "files": [],
+      "expectations": [
+        "Explains that category must be listed in filterableAttributes",
+        "Shows a settings update that adds category to filterableAttributes",
+        "Says the settings update is asynchronous and must finish before the filter works"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We are building a SaaS app where each customer must only see their own orders in search. Search runs in the browser. How should we set this up with Meilisearch?",
+      "expected_output": "One orders index with a customer field that is filterable, a back-end endpoint that generates a tenant token with a searchRules filter for the logged-in customer, and the browser using that token. No master or admin key in the browser.",
+      "files": [],
+      "expectations": [
+        "Recommends tenant tokens generated on the server",
+        "Uses searchRules with a filter on the customer identifier",
+        "Makes the customer identifier attribute filterable",
+        "Sets an expiration on the token",
+        "Does not put the master key or an admin key in browser code"
+      ]
+    }
+  ]
+}

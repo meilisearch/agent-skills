@@ -1,0 +1,71 @@
+# Meilisearch agent skills
+
+Official [Agent Skills](https://agentskills.io) for [Meilisearch](https://www.meilisearch.com). They teach AI coding agents, such as Claude Code, Codex, Cursor and GitHub Copilot, to build search with Meilisearch correctly: wait for tasks, configure settings before filtering, keep admin keys out of the browser, and so on.
+
+A skill is a folder with a `SKILL.md` file. The agent reads its short description at startup and loads the rest only when a task needs it.
+
+## Skills
+
+| Skill | Use it for |
+|---|---|
+| [meilisearch](skills/meilisearch/SKILL.md) | Indexing documents, tasks, index settings, search, filters, facets, sorting, geosearch, multi-search, API keys, tenant tokens, and the MCP server |
+| [meilisearch-ai-search](skills/meilisearch-ai-search/SKILL.md) | Embedders, hybrid and semantic search, similar documents, image search, and conversational search (chat) |
+| [meilisearch-frontend](skills/meilisearch-frontend/SKILL.md) | Search interfaces with InstantSearch and `@meilisearch/instant-meilisearch`, and safe keys in the browser |
+| [meilisearch-cloud](skills/meilisearch-cloud/SKILL.md) | Meilisearch Cloud projects through the Management API v2 and the `meili` CLI |
+
+The skills target Meilisearch 1.60.
+
+## Install
+
+### Any agent, with the skills CLI
+
+```bash
+npx skills add meilisearch/agent-skills
+```
+
+Install a single skill:
+
+```bash
+npx skills add meilisearch/agent-skills --skill meilisearch-cloud
+```
+
+The [skills CLI](https://github.com/vercel-labs/skills) detects your agents and copies the skills into the right folders. Add `-g` to install them for every project.
+
+### Claude Code plugin
+
+```text
+/plugin marketplace add meilisearch/agent-skills
+/plugin install meilisearch@meilisearch
+```
+
+### Manual copy
+
+Copy a folder from [skills/](skills/) into your agent's skills folder. For Claude Code, that is `.claude/skills/` in a project or `~/.claude/skills/` for every project.
+
+## MCP server
+
+Meilisearch 1.54 and later include an MCP server, which lets an agent list, inspect and search your indexes. To connect Claude Code to it, install the `meilisearch-mcp` plugin from this marketplace:
+
+```text
+/plugin install meilisearch-mcp@meilisearch
+```
+
+It needs `MEILISEARCH_URL` and `MEILISEARCH_API_KEY` in your environment and the `mcpRoute` experimental feature enabled. See the [plugin setup](plugins/meilisearch-mcp/README.md).
+
+## Repository layout
+
+```text
+skills/                    One folder per skill: SKILL.md plus optional references/
+plugins/meilisearch-mcp/   Claude Code plugin that connects the Meilisearch MCP server
+.claude-plugin/            Claude Code marketplace and plugin manifests
+evals/                     Test prompts and expectations for each skill
+scripts/validate.mjs       Checks skills against the Agent Skills specification
+```
+
+## Contributing
+
+Corrections and new skills are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
+## License
+
+[MIT](LICENSE)

@@ -1,0 +1,29 @@
+{
+  "skill_name": "meilisearch-frontend",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a search page to my React (Vite) app with a search box, genre filters and infinite scrolling results, backed by my Meilisearch movies index.",
+      "expected_output": "Uses react-instantsearch with @meilisearch/instant-meilisearch, a search-only key from a VITE_ variable, RefinementList on genres, InfiniteHits with Highlight, and notes that genres must be filterable.",
+      "files": [],
+      "expectations": [
+        "Uses @meilisearch/instant-meilisearch with react-instantsearch",
+        "Uses a search-only key or tenant token, never the master or admin key",
+        "Adds a facet filter component for genres",
+        "States that genres must be in filterableAttributes, configured from the server side",
+        "Renders highlights with the Highlight component or sanitized output"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can I put my Meilisearch master key in NEXT_PUBLIC_MEILISEARCH_KEY so my Next.js search page works?",
+      "expected_output": "No. NEXT_PUBLIC variables are shipped to the browser. Use a search-only key limited to the needed indexes, or a tenant token generated on the server.",
+      "files": [],
+      "expectations": [
+        "Says no and explains that NEXT_PUBLIC variables are exposed in the browser",
+        "Recommends a key with only the search action, limited to the needed indexes",
+        "Mentions tenant tokens for per-user restrictions"
+      ]
+    }
+  ]
+}

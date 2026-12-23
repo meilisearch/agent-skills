@@ -1,0 +1,42 @@
+{
+  "skill_name": "meilisearch-cloud",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a bash script that creates a new Meilisearch Cloud project called shop-staging in my team and prints its URL once it is ready.",
+      "expected_output": "Uses https://api.meilisearch.com/api/v2 with a personal access token from an environment variable, looks up the team and a resource, creates the project, stores the master key securely without printing it, polls GET /projects/{id} at a polite interval until status is running, then prints the url.",
+      "files": [],
+      "expectations": [
+        "Calls the Management API v2 at api.meilisearch.com/api/v2 with a bearer token read from an environment variable",
+        "Looks up teamId and resourceId instead of hardcoding unexplained ids",
+        "Polls the project until status is running, and stops on failed",
+        "Polls no faster than every few seconds, respecting the rate limit",
+        "Does not print the master key"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Upgrade all my Meilisearch Cloud projects to the latest Meilisearch version.",
+      "expected_output": "Lists available versions and projects (with pagination), asks for confirmation before upgrading, upgrades with PATCH /projects/{id}/version, warns that downgrades are impossible, suggests upgrading staging first, and polls until each project is running again.",
+      "files": [],
+      "expectations": [
+        "Asks the user to confirm before upgrading",
+        "Uses GET /meilisearch-versions to find the latest version",
+        "Uses PATCH /projects/{id}/version",
+        "Warns that downgrades are not possible",
+        "Waits for each project to return to running"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How many searches did my Meilisearch Cloud project run last month, and what did it cost?",
+      "expected_output": "Uses GET /projects/{id}/usage and GET /projects/{id}/cost with from and to dates covering last month.",
+      "files": [],
+      "expectations": [
+        "Uses the usage endpoint with from and to dates",
+        "Uses the cost endpoint for the cost",
+        "Uses YYYY-MM-DD dates covering the previous calendar month"
+      ]
+    }
+  ]
+}

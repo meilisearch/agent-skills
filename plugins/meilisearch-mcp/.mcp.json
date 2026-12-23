@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "meilisearch": {
+      "type": "http",
+      "url": "${MEILISEARCH_URL:-http://localhost:7700}/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MEILISEARCH_API_KEY}"
+      }
+    }
+  }
+}

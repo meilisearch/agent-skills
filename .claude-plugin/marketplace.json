@@ -1,0 +1,33 @@
+{
+  "name": "meilisearch",
+  "owner": {
+    "name": "Meilisearch"
+  },
+  "metadata": {
+    "description": "Official Meilisearch skills and integrations for AI coding agents"
+  },
+  "plugins": [
+    {
+      "name": "meilisearch",
+      "description": "Skills for building with Meilisearch: indexing, settings, search, filters, API keys and tenant tokens, AI-powered and conversational search, search UIs, and Meilisearch Cloud management.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Meilisearch"
+      },
+      "source": "./",
+      "category": "database",
+      "homepage": "https://github.com/meilisearch/agent-skills"
+    },
+    {
+      "name": "meilisearch-mcp",
+      "description": "Connects Claude Code to the MCP server built into Meilisearch 1.54+ (read-only: list, describe and search indexes). Set MEILISEARCH_URL and MEILISEARCH_API_KEY before enabling it.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Meilisearch"
+      },
+      "source": "./plugins/meilisearch-mcp",
+      "category": "database",
+      "homepage": "https://github.com/meilisearch/agent-skills/tree/main/plugins/meilisearch-mcp"
+    }
+  ]
+}
