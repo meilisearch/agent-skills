@@ -11,7 +11,7 @@ A skill is a folder with a `SKILL.md` file. The agent reads its short descriptio
 | [meilisearch](skills/meilisearch/SKILL.md) | Indexing documents, tasks, index settings, search, filters, facets, sorting, geosearch, multi-search, API keys, tenant tokens, and the MCP server |
 | [meilisearch-ai-search](skills/meilisearch-ai-search/SKILL.md) | Embedders, hybrid and semantic search, similar documents, image search, and conversational search (chat) |
 | [meilisearch-frontend](skills/meilisearch-frontend/SKILL.md) | Search interfaces with InstantSearch and `@meilisearch/instant-meilisearch`, and safe keys in the browser |
-| [meilisearch-cloud](skills/meilisearch-cloud/SKILL.md) | Meilisearch Cloud projects through the Management API v2 and the `meili` CLI |
+| [meilisearch-cloud](skills/meilisearch-cloud/SKILL.md) | Meilisearch Cloud projects through the Management API v2 and the `meili` CLI, and migrating a self-hosted instance to Meilisearch Cloud |
 
 The skills target Meilisearch 1.60.
 
