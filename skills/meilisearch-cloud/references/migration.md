@@ -1,4 +1,4 @@
-# Migrate a self-hosted instance to Meilisearch Cloud
+# Migrate a local or self-hosted instance to Meilisearch Cloud
 
 ## Contents
 
@@ -14,7 +14,7 @@
 
 ## Requirements
 
-- The self-hosted instance (the source) runs Meilisearch v1.16 or later. Check with `GET /version` or `meili info`.
+- The source is an instance that you run yourself: local on your machine, or self-hosted on a server. It runs Meilisearch v1.16 or later. Check with `GET /version` or `meili info`.
 - If the source has a master key, you need that master key or an API key with the `export` action. The Default Admin API Key works.
 - The source sends the data itself, so it must be able to reach the Cloud project URL.
 - No Cloud account is needed. `meili teleport` and `meili trial start` create one.
