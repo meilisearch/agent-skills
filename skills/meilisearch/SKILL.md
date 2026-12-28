@@ -1,6 +1,6 @@
 ---
 name: meilisearch
-description: Build and debug search with Meilisearch. Covers creating indexes, adding and updating documents, waiting for asynchronous tasks, index settings (searchable, filterable, sortable and displayed attributes, ranking rules, synonyms, typo tolerance), searching with filters, facets, sorting, pagination and geosearch, multi-search and federated search, API keys and tenant tokens, and connecting AI agents through the Meilisearch MCP server. Use whenever code, configuration or questions involve Meilisearch, a Meilisearch SDK (JavaScript, Python, PHP, Ruby, Go, Rust, Java, .NET, Swift, Dart) or the Meilisearch REST API, including "add search" requests in a project that already uses Meilisearch.
+description: Build and debug search with Meilisearch. Covers getting an instance (local install with Docker, Homebrew or the install script, or a Meilisearch Cloud free trial), creating indexes, adding and updating documents, waiting for asynchronous tasks, index settings (searchable, filterable, sortable and displayed attributes, ranking rules, synonyms, typo tolerance), searching with filters, facets, sorting, pagination and geosearch, multi-search and federated search, API keys and tenant tokens, and connecting AI agents through the Meilisearch MCP server. Use whenever code, configuration or questions involve Meilisearch, a Meilisearch SDK (JavaScript, Python, PHP, Ruby, Go, Rust, Java, .NET, Swift, Dart) or the Meilisearch REST API, including "install Meilisearch" or "run Meilisearch locally" requests and "add search" requests in a project that already uses Meilisearch.
 license: MIT
 metadata:
   author: meilisearch
@@ -22,13 +22,17 @@ Meilisearch is a search engine with a REST API. A self-hosted instance listens o
 
 ## Typical workflow
 
-| Step | REST call |
+| Step | How |
 |---|---|
-| 1. Create the index with a primary key | `POST /indexes` with `{"uid": "movies", "primaryKey": "id"}` |
-| 2. Configure settings | `PATCH /indexes/movies/settings` |
-| 3. Add documents in batches | `POST /indexes/movies/documents` |
-| 4. Wait for the tasks | `GET /tasks/{taskUid}` until `status` is `succeeded` or `failed` |
-| 5. Search | `POST /indexes/movies/search` |
+| 1. Get an instance | Run Meilisearch locally for development, or start a Meilisearch Cloud free trial. See [references/install.md](references/install.md) |
+| 2. Create the index with a primary key | `POST /indexes` with `{"uid": "movies", "primaryKey": "id"}` |
+| 3. Configure settings | `PATCH /indexes/movies/settings` |
+| 4. Add documents in batches | `POST /indexes/movies/documents` |
+| 5. Wait for the tasks | `GET /tasks/{taskUid}` until `status` is `succeeded` or `failed` |
+| 6. Search | `POST /indexes/movies/search` |
+| 7. Go to production on Meilisearch Cloud | Start a free trial project, or migrate the instance with its data. See [references/install.md](references/install.md) |
+
+The examples read `MEILISEARCH_URL` and `MEILISEARCH_ADMIN_KEY` from the environment. [references/install.md](references/install.md) shows how to set them for a local instance.
 
 JavaScript (`npm i meilisearch`):
 
@@ -104,13 +108,14 @@ Other SDKs follow the same steps. Look up their method names in the docs instead
 
 Read only the one the task needs:
 
+- [references/install.md](references/install.md): running Meilisearch locally (install script, Homebrew, Docker), master key and environment variables, going to production on Meilisearch Cloud
 - [references/indexing.md](references/indexing.md): documents, primary keys, batching, partial updates, deletes, tasks, zero-downtime reindexing
 - [references/search.md](references/search.md): search parameters, pagination, filter syntax, facets, sorting, geosearch, multi-search and federated search
 - [references/settings.md](references/settings.md): every index setting with its default, ranking rules, typo tolerance, synonyms
 - [references/security.md](references/security.md): master key, API keys, tenant tokens, multi-tenancy
 - [references/mcp.md](references/mcp.md): connecting an AI agent to an instance through the built-in MCP server
 
-Related skills, if installed: `meilisearch-ai-search` (semantic, hybrid and chat search), `meilisearch-frontend` (search UIs), `meilisearch-cloud` (managing Cloud projects, and migrating a self-hosted instance to Meilisearch Cloud).
+Related skills, if installed: `meilisearch-ai-search` (semantic, hybrid and chat search), `meilisearch-frontend` (search UIs), `meilisearch-cloud` (free trial, managing Cloud projects, and migrating a self-hosted instance to Meilisearch Cloud).
 
 ## Current documentation
 
