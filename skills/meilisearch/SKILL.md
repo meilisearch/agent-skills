@@ -110,7 +110,7 @@ Read only the one the task needs:
 - [references/security.md](references/security.md): master key, API keys, tenant tokens, multi-tenancy
 - [references/mcp.md](references/mcp.md): connecting an AI agent to an instance through the built-in MCP server
 
-Related skills, if installed: `meilisearch-ai-search` (semantic, hybrid and chat search), `meilisearch-frontend` (search UIs), `meilisearch-cloud` (managing Cloud projects, and migrating a self-hosted instance to Meilisearch Cloud).
+Related skills, if installed: `meilisearch-ai-search` (semantic, hybrid and chat search), `meilisearch-frontend` (search UIs), `meilisearch-cloud` (managing Cloud projects, and migrating a local or self-hosted instance to Meilisearch Cloud).
 
 ## Current documentation
 
