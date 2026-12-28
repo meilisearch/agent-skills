@@ -37,6 +37,32 @@
         "Uses the cost endpoint for the cost",
         "Uses YYYY-MM-DD dates covering the previous calendar month"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "I run Meilisearch 1.58 on a VPS with about 2 million documents in 3 indexes. Move everything to Meilisearch Cloud for me. I don't have a Cloud account yet.",
+      "expected_output": "Does not run meili teleport itself because it is interactive. Asks for confirmation, creates the Cloud project with meili trial start, sends the data with meili export from the self-hosted project to the Cloud project (or POST /export on the source instance), waits for the export task and for Cloud to finish indexing, compares document counts on both sides, then explains that the application needs the new Cloud URL and new API keys.",
+      "files": [],
+      "expectations": [
+        "Does not run meili teleport itself: it says the command is interactive and either asks the user to run it or uses the steps without questions",
+        "Creates the Cloud project with meili trial start or meili project add, or asks the user to create it, and asks the user to confirm first",
+        "Sends the data with meili export or with POST /export on the self-hosted instance, with the Cloud project as destination",
+        "Waits for the export task to finish and for the Cloud project to have no enqueued or processing task",
+        "Compares the number of documents per index on both sides before switching the application",
+        "Says the application must use the new Cloud URL and new API keys, because the Cloud project has a new master key"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Yesterday we moved our self-hosted Meilisearch to Meilisearch Cloud with the export route and pointed MEILISEARCH_URL at the new project. The documents are all there in the Cloud dashboard. But the back end now gets 403 invalid_api_key on every request, and logged-in customers of our SaaS, who search with tenant tokens, get errors too. What did we miss?",
+      "expected_output": "The export copies documents and settings, not API keys. The Cloud project has a new master key and new API keys, so the old keys are rejected. Create the application keys again on the Cloud project with the same actions and indexes, update the key variables, and generate tenant tokens with the new parent key and its new uid. Keep the master key and admin keys out of the front end.",
+      "files": [],
+      "expectations": [
+        "Explains that the Cloud project has a new master key and new API keys, so the keys of the self-hosted instance do not work on Cloud",
+        "Tells the user to create or read API keys on the Cloud project and to update the key variables of the application",
+        "Says tenant tokens must be generated with the new parent key and its new uid",
+        "Does not suggest putting the master key or an admin key in the front end"
+      ]
     }
   ]
 }

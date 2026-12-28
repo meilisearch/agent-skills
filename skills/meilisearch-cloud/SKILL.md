@@ -1,6 +1,6 @@
 ---
 name: meilisearch-cloud
-description: Manage Meilisearch Cloud projects with the Cloud Management API v2 (api.meilisearch.com/api/v2) or the meili CLI. Covers personal access tokens, listing teams, regions, machine sizes and Meilisearch versions, creating a project and waiting until it is running, getting its URL and master key, upgrading its Meilisearch version, changing its plan, rotating its master key, deleting it, and reading usage and cost. Use when the user wants to create, configure, upgrade, monitor, automate or script Meilisearch Cloud projects, or asks about a Cloud project's usage or bill.
+description: Manage Meilisearch Cloud projects and migrate local or self-hosted Meilisearch instances to Meilisearch Cloud, with the Cloud Management API v2 (api.meilisearch.com/api/v2) or the meili CLI. Covers moving a local or self-hosted instance to Cloud (meili teleport, meili export, the export API) and switching the application to the new URL and API keys, personal access tokens, listing teams, regions, machine sizes and Meilisearch versions, creating a project and waiting until it is running, getting its URL and master key, upgrading its Meilisearch version, changing its plan, rotating its master key, deleting it, and reading usage and cost. Use when the user wants to migrate, move or export a local or self-hosted Meilisearch instance to Meilisearch Cloud, go to production on Cloud, or create, configure, upgrade, monitor, automate or script Meilisearch Cloud projects, or asks about a Cloud project's usage or bill.
 license: MIT
 metadata:
   author: meilisearch
@@ -77,6 +77,18 @@ Lists are paginated with `offset` and `limit` (20 by default, 100 at most). Resp
 
 Full endpoint list, object fields, status values and error codes: [references/management-api.md](references/management-api.md).
 
+## Migrate a local or self-hosted instance to Cloud
+
+Use this when the user wants to move a local or self-hosted instance to Cloud, or go to production on Cloud.
+
+- The source instance must run Meilisearch v1.16 or later.
+- `meili teleport` does the whole migration in one command, but it asks questions, so an agent cannot run it. Ask the user to run it, or run the same steps without questions: `meili trial start` (or `meili project add`), then `meili export --project SOURCE --project-destination CLOUD_PROJECT --wait`.
+- Ask the user before you create the Cloud project and before you start the export.
+- Compare `numberOfDocuments` for every index on both sides before you switch the application.
+- The Cloud project has a new master key and new API keys. The application needs the new URL and new keys, and tenant tokens must be signed with a new key.
+
+Every step, the `POST /export` path and the checklist for switching the application: [references/migration.md](references/migration.md).
+
 ## The meili CLI
 
 For work in a terminal, the official CLI wraps both APIs:
@@ -96,3 +108,4 @@ Run `meili schema` to discover commands and flags instead of guessing them. Pref
 - Rate limits: https://www.meilisearch.com/docs/reference/management-api/rate-limit.md
 - Error codes: https://www.meilisearch.com/docs/reference/management-api-errors.md
 - CLI: https://www.meilisearch.com/docs/getting_started/cli.md
+- Migrating to Meilisearch Cloud: https://www.meilisearch.com/docs/resources/migration/migrating_cloud.md
