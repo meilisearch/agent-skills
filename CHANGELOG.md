@@ -5,4 +5,4 @@
 - First skills: `meilisearch`, `meilisearch-ai-search`, `meilisearch-frontend` and `meilisearch-cloud`, checked against Meilisearch 1.60.
 - Claude Code marketplace with the `meilisearch` plugin (skills) and the `meilisearch-mcp` plugin (built-in MCP server).
 - Evals for every skill and `npm run evals`, which runs them with and without the skills in isolated Claude Code sessions and grades the answers blind.
-- `meilisearch-cloud`: guide to migrate a self-hosted instance to Meilisearch Cloud with `meili teleport`, the scripted CLI steps or `POST /export`, with the checks to run and the URL and key changes that follow.
+- `meilisearch-cloud`: guide to migrate a local or self-hosted instance to Meilisearch Cloud with `meili teleport`, the scripted CLI steps or `POST /export`, with the checks to run and the URL and key changes that follow.

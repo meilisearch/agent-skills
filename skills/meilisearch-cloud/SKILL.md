@@ -1,6 +1,6 @@
 ---
 name: meilisearch-cloud
-description: Manage Meilisearch Cloud projects and migrate self-hosted Meilisearch instances to Meilisearch Cloud, with the Cloud Management API v2 (api.meilisearch.com/api/v2) or the meili CLI. Covers moving a local or self-hosted instance to Cloud (meili teleport, meili export, the export API) and switching the application to the new URL and API keys, personal access tokens, listing teams, regions, machine sizes and Meilisearch versions, creating a project and waiting until it is running, getting its URL and master key, upgrading its Meilisearch version, changing its plan, rotating its master key, deleting it, and reading usage and cost. Use when the user wants to migrate, move or export a self-hosted Meilisearch instance to Meilisearch Cloud, go to production on Cloud, or create, configure, upgrade, monitor, automate or script Meilisearch Cloud projects, or asks about a Cloud project's usage or bill.
+description: Manage Meilisearch Cloud projects and migrate local or self-hosted Meilisearch instances to Meilisearch Cloud, with the Cloud Management API v2 (api.meilisearch.com/api/v2) or the meili CLI. Covers moving a local or self-hosted instance to Cloud (meili teleport, meili export, the export API) and switching the application to the new URL and API keys, personal access tokens, listing teams, regions, machine sizes and Meilisearch versions, creating a project and waiting until it is running, getting its URL and master key, upgrading its Meilisearch version, changing its plan, rotating its master key, deleting it, and reading usage and cost. Use when the user wants to migrate, move or export a self-hosted Meilisearch instance to Meilisearch Cloud, go to production on Cloud, or create, configure, upgrade, monitor, automate or script Meilisearch Cloud projects, or asks about a Cloud project's usage or bill.
 license: MIT
 metadata:
   author: meilisearch
@@ -77,7 +77,7 @@ Lists are paginated with `offset` and `limit` (20 by default, 100 at most). Resp
 
 Full endpoint list, object fields, status values and error codes: [references/management-api.md](references/management-api.md).
 
-## Migrate a self-hosted instance to Cloud
+## Migrate a local or self-hosted instance to Cloud
 
 Use this when the user wants to move a local or self-hosted instance to Cloud, or go to production on Cloud.
 
