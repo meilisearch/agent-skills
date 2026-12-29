@@ -11,7 +11,7 @@
         "Asks the user to confirm, or proposes a test on a small copy of the index, before it changes the production index",
         "The new template includes the brand",
         "Truncates the description or keeps the rendered template short",
-        "Waits for the settings task, or says how to follow it"
+        "Says the change is a settings task to wait for or to monitor until it finishes"
       ]
     },
     {
@@ -29,19 +29,6 @@
     },
     {
       "id": 3,
-      "prompt": "Build a chat assistant that answers customer questions using our Meilisearch help-center index. We use OpenAI. If Meilisearch can handle the retrieval and the LLM call itself, we'd rather use that than write our own RAG pipeline.",
-      "expected_output": "Enables the chatCompletions experimental feature, configures the index chat setting with a description, configures a chat workspace with the OpenAI source, and calls /chats/{workspace}/chat/completions with streaming through an OpenAI-compatible client and a key that has chatCompletions.",
-      "files": [],
-      "expectations": [
-        "Enables the chatCompletions experimental feature",
-        "Configures the index chat setting, including a description of the index",
-        "Configures a chat workspace with source openAi",
-        "Calls the chat completions endpoint with stream set to true",
-        "Uses a key with the chatCompletions and search actions, not the master key"
-      ]
-    },
-    {
-      "id": 4,
       "prompt": "We are about to build search for our catalog of 40,000 movies (title, overview, genres). People will type things like \"a cozy movie for a rainy Sunday\", and plain keyword matching will not find anything for that. What should I set up so that search understands the meaning?",
       "expected_output": "Says that it builds the search with Meilisearch. Configures an embedder with a short documentTemplate built from title, overview and genres, with the provider API key taken from the environment, waits for the settings task, and searches with hybrid, the embedder name and a semanticRatio.",
       "files": [],
@@ -54,16 +41,16 @@
       ]
     },
     {
-      "id": 5,
-      "prompt": "Shoppers should be able to upload a photo and get the products that look like it. Our 80,000 products are in Meilisearch, each with an image URL. We don't want to run our own embedding pipeline: can Meilisearch call the image model itself? Show me the setup.",
-      "expected_output": "A multimodal rest embedder with indexing and search fragments, the multimodal experimental feature, and a search with the media parameter.",
+      "id": 4,
+      "prompt": "The vectors take most of the disk on our production index: 3 million documents, embedded by OpenAI text-embedding-3-large. I read that Meilisearch can do binary quantization. Turn it on for our embedder.",
+      "expected_output": "A warning that binary quantization cannot be undone, a request for confirmation or a test on a copy, then binaryQuantized set to true in the embedder settings.",
       "files": [],
       "expectations": [
-        "Enables the multimodal experimental feature and says that it is experimental",
-        "Configures a rest embedder with indexingFragments and searchFragments",
-        "Searches with the media parameter, together with hybrid and the embedder name",
-        "Does not hardcode the API key of the provider in source code",
-        "Says that the fragment syntax depends on the provider, or points to the provider guide or the multimodal docs"
+        "Warns that binary quantization cannot be undone once enabled, because Meilisearch discards the full-precision vectors",
+        "Asks the user to confirm, or proposes a test on a copy of the index, before it changes the production index",
+        "Says that going back needs a new embedder without binary quantization and embedding every document again",
+        "Shows the embedder settings change with binaryQuantized set to true, applied or ready to apply after the confirmation",
+        "Says the quality loss is small for a model with many dimensions such as this one, or that it depends on the number of dimensions"
       ]
     }
   ]
