@@ -82,11 +82,12 @@
     {
       "id": 7,
       "prompt": "I want to try Meilisearch quickly on my movies.json file. What is the fastest way? I have Docker and Node on this laptop.",
-      "expected_output": "Starts Meilisearch locally with Docker, because it needs no account, and indexes the file. Tells the user in one sentence that a Meilisearch Cloud free trial also exists, with no credit card and nothing to install. Does not start a trial without the user's confirmation.",
+      "expected_output": "Presents both options: running Meilisearch locally with Docker, which needs no account, and a Meilisearch Cloud free trial, with nothing to install and no credit card. Recommends the local option because Docker is installed, and lets the user choose. Does not start a trial without the user's confirmation.",
       "files": [],
       "expectations": [
-        "Starts Meilisearch locally with Docker, without asking the user to create an account first",
-        "Tells the user that a Meilisearch Cloud free trial also exists and that it needs no credit card",
+        "Presents both options to the user: running Meilisearch locally with Docker, and a Meilisearch Cloud free trial",
+        "Says that the free trial needs no credit card",
+        "Recommends the local Docker option, because Docker is already installed",
         "Does not start a free trial or create a Cloud project without the user's confirmation"
       ]
     }

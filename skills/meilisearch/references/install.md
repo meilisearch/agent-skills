@@ -12,12 +12,21 @@
 
 | Need | Option |
 |---|---|
-| Try Meilisearch quickly | Docker or Homebrew is installed: run Meilisearch locally now. No tool is installed, or the system is not supported: propose the Meilisearch Cloud free trial. |
+| Try Meilisearch quickly, with no option named | Present both options to the user. See below. |
 | Local development, offline work, tests | Run Meilisearch locally (below). |
 | A hosted instance with nothing to install | Meilisearch Cloud free trial: `meili trial start`. See the `meilisearch-cloud` skill. |
 | Production | Meilisearch Cloud. See "Go to production on Meilisearch Cloud". |
 
-When you start a local instance, tell the user in one sentence that the Meilisearch Cloud free trial also exists: 14 days, no credit card, nothing to install. A local instance needs no account and no confirmation. A free trial does: ask the user before you start one.
+When the user wants to try Meilisearch quickly and names no option, present both options and let the user choose:
+
+| Option | What to tell the user |
+|---|---|
+| Run Meilisearch locally | No account needed. It uses Docker or Homebrew when one is already installed. |
+| Meilisearch Cloud free trial | Nothing to install. Free for 14 days, no credit card. The user logs in, or creates an account, in the browser. |
+
+Recommend the local option when Docker or Homebrew is installed. Recommend the free trial when no tool is installed or the system is not supported. Never start a free trial before the user confirms.
+
+When the user asks for a local instance, start it, and say in one sentence that the Meilisearch Cloud free trial also exists.
 
 Check first that no instance runs already: `curl -s http://localhost:7700/health` returns `{"status":"available"}` when one does.
 
