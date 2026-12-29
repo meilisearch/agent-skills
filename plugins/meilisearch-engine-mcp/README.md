@@ -1,6 +1,8 @@
-# meilisearch-mcp plugin for Claude Code
+# meilisearch-engine-mcp plugin for Claude Code
 
 This plugin connects Claude Code to the MCP server built into Meilisearch 1.54 and later. Claude can then list your indexes, inspect them and search them. The server is read-only: it cannot change documents, settings or keys.
+
+This server works with one instance. A hosted MCP server for Meilisearch Cloud, which signs you in with your Cloud account and manages all the projects of the account, is coming soon.
 
 ## Before installing
 
@@ -35,7 +37,7 @@ This plugin connects Claude Code to the MCP server built into Meilisearch 1.54 a
 
 ```text
 /plugin marketplace add meilisearch/agent-skills
-/plugin install meilisearch-mcp@meilisearch
+/plugin install meilisearch-engine-mcp@meilisearch
 ```
 
 Run `/mcp` to check that the `meilisearch` server is connected.
