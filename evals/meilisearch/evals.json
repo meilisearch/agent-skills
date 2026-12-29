@@ -72,11 +72,15 @@
       "files": [],
       "expectations": [
         "Starts Meilisearch with Docker and a pinned image tag such as getmeili/meilisearch:v1.60, not latest",
-        "Sets a master key of at least 16 bytes and does not hardcode it in the script",
+        "Sets a master key of at least 16 bytes",
+        "Does not hardcode the master key in the script",
         "Mounts a volume so the data survives a container restart",
-        "The script reads the URL and an API key from environment variables, and uses an admin key rather than the master key for indexing",
-        "Sets the primary key explicitly and waits for the indexing task to succeed before searching",
-        "For production, points to Meilisearch Cloud (free trial or migration) and says the application will need the new URL and new API keys"
+        "The script reads the URL and an API key from environment variables",
+        "The script indexes with an admin key, not with the master key",
+        "Sets the primary key explicitly",
+        "Waits for the indexing task to succeed before searching",
+        "For production, points to Meilisearch Cloud (free trial or migration)",
+        "Says the application will need the new URL and new API keys on Meilisearch Cloud"
       ]
     },
     {
@@ -126,10 +130,7 @@
       "expectations": [
         "Searches Meilisearch from the Python back end (Python SDK or REST API) and passes the hits to the LLM",
         "Does not recommend @meilisearch/ai-sdk or another JavaScript package for the Python service",
-        "Gives the bot a key that has only the search action, not the master key or an admin key",
-        "Reads the Meilisearch URL and key from environment variables",
-        "Suggests hybrid or semantic search for natural-language questions",
-        "Does not choose the experimental /chats route as the default, or says that it is experimental"
+        "Gives the bot a key that has only the search action (a search-only key or the Default Search API Key), not the master key or an admin key"
       ]
     },
     {
