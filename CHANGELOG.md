@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0
 
 - First skills: `meilisearch`, `meilisearch-ai-search`, `meilisearch-frontend` and `meilisearch-cloud`, checked against Meilisearch 1.60.
 - Claude Code marketplace with the `meilisearch` plugin (skills). The README announces the Meilisearch Cloud MCP server as coming soon.
