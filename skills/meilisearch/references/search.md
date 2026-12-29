@@ -16,7 +16,7 @@
 
 | Parameter | Default | Purpose |
 |---|---|---|
-| `q` | `""` | Query text. An empty query returns all documents (placeholder search). |
+| `q` | `""` | Query text. An empty query returns all documents (placeholder search). Meilisearch uses the first 10 words and ignores the others. |
 | `filter` | | Filter expression, string or array. See "Filter syntax". |
 | `sort` | | For example `["price:asc", "rating:desc"]`. |
 | `facets` | | Attributes to return value counts for, or `["*"]`. |
@@ -64,6 +64,7 @@ Every attribute in a filter must be in `filterableAttributes`.
 - Array form: `[["genres = horror", "genres = comedy"], "year > 2000"]` means `(horror OR comedy) AND year > 2000`. Nesting goes at most two levels deep.
 - Never build filters by concatenating raw user input. Escape quotes and backslashes in values, or check them against an allow list.
 - `CONTAINS` is experimental and needs the `containsFilter` experimental feature.
+- Dates: store each date as a UNIX timestamp (a number), then filter with `release_timestamp >= 1514761200`. A string also works when its format sorts in alphabetical order, such as `"2025-01-13"`, because comparison operators use lexicographic order on strings. A format that starts with the day, such as `"13/01/2025"`, does not sort by date.
 
 Settings can turn off some filter features per attribute, such as range comparisons. If an operator is rejected on an attribute, check `filterableAttributes` in [settings.md](settings.md).
 
@@ -90,6 +91,7 @@ It returns `facetHits` with `value` and `count`. The attribute must be filterabl
 - Add attributes to `sortableAttributes`, then send `"sort": ["price:asc"]`.
 - `sort` is a ranking rule. Its position in `rankingRules` decides how strongly it competes with relevance. By default it comes after `words`, `typo`, `proximity` and `attributeRank`, so relevance still matters. To sort strictly by a field, move `sort` to the top of `rankingRules`.
 - Documents without the sort field come last.
+- To sort by date, store the date in one of the formats given in "Filter syntax".
 
 ## Geosearch
 
@@ -142,6 +144,7 @@ With `federation`, the hits are merged into one ranked list:
 
 - Search API: https://www.meilisearch.com/docs/reference/api/search/search-with-post.md
 - Filter expressions: https://www.meilisearch.com/docs/capabilities/filtering_sorting_faceting/advanced/filter_expression_syntax.md
+- Filter and sort by date: https://www.meilisearch.com/docs/capabilities/filtering_sorting_faceting/how_to/filter_and_sort_by_date.md
 - Facet search: https://www.meilisearch.com/docs/reference/api/facet-search/search-for-facet-values.md
 - Geosearch: https://www.meilisearch.com/docs/capabilities/geo_search/getting_started.md
 - Multi-search: https://www.meilisearch.com/docs/reference/api/multi-search/perform-a-multi-search.md

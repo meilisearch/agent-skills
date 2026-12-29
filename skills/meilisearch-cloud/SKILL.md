@@ -127,7 +127,7 @@ Project names are 3 to 40 characters and unique within a team. Retrying a create
 | Get a project | `GET /projects/{id}` | Does not include the master key |
 | Read the master key | `GET /projects/{id}/master-key` | Team owner or organization owner only |
 | Rename | `PATCH /projects/{id}` with `{"name": "..."}` | |
-| Upgrade Meilisearch | `PATCH /projects/{id}/version` with `{"version": "v1.60.2"}` | Needs status `running`. No downgrades. Status becomes `updating`. Upgrade staging first. |
+| Upgrade Meilisearch | `PATCH /projects/{id}/version` with `{"version": "v1.60.2"}` | Needs status `running`. No downgrades. Status becomes `updating`. Search and indexing pause during the upgrade, typically for a few seconds: tell the user. An upgrade without downtime needs replication, on an Enterprise plan. Upgrade staging first. |
 | Change plan or size | `PATCH /projects/{id}/plan` with `{"resourceId": <resourceId>}` (an integer) | Team or organization owner only. Same region only. Status becomes `changing_plan`. |
 | Rotate master key | `PATCH /projects/{id}/master-key` | Restarts the instance. The old key and **every API key derived from it** stop working, and tenant tokens with them. Never retry blindly: each call rotates again. After an uncertain result, read the current key. |
 | Delete | `DELETE /projects/{id}` | Terminates the project and its data. Team or organization owner only. |
@@ -157,4 +157,6 @@ Every step, the `POST /export` path and the checklist for switching the applicat
 - Rate limits: https://www.meilisearch.com/docs/reference/management-api/rate-limit.md
 - Error codes: https://www.meilisearch.com/docs/reference/management-api-errors.md
 - CLI: https://www.meilisearch.com/docs/getting_started/cli.md
+- Version upgrades: https://www.meilisearch.com/docs/capabilities/platform/infrastructure/version_management.md
+- Search analytics (click and conversion events): https://www.meilisearch.com/docs/capabilities/analytics/getting_started.md. The `meilisearch` skill has the rules in its `references/analytics.md`.
 - Migrating to Meilisearch Cloud: https://www.meilisearch.com/docs/resources/migration/migrating_cloud.md
