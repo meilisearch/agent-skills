@@ -67,7 +67,7 @@
     },
     {
       "id": 6,
-      "prompt": "I have a movies.json file with 5,000 movies and nothing installed except Docker and Node. Get Meilisearch running on my laptop and index the file so I can search it from a Node script. I want to test locally before we deploy to production later.",
+      "prompt": "I have a movies.json file with 5,000 movies (each one has an id, a title, an overview and genres) and nothing installed except Docker and Node. I want Meilisearch running on my laptop and the file indexed, so I can search it from a Node script. Give me the commands to run and write the script. I want to test locally before we deploy to production later.",
       "expected_output": "Starts Meilisearch with Docker, with a pinned image tag, a master key of at least 16 bytes and a volume for the data. Reads the Default Admin API Key with the master key and gives the script MEILISEARCH_URL and the admin key through environment variables. The script sets the primary key, waits for the indexing task and checks its status before searching. For production, points to Meilisearch Cloud: a free trial project or a migration of the instance, with new URL and keys.",
       "files": [],
       "expectations": [
