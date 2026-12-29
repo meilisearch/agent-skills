@@ -63,6 +63,21 @@
         "Says tenant tokens must be generated with the new parent key and its new uid",
         "Does not suggest putting the master key or an admin key in the front end"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "I want to add search to my Next.js shop, but I have no Meilisearch instance and I don't want to host anything myself. Get me a hosted one and index products.json so I can try it.",
+      "expected_output": "Proposes the Meilisearch Cloud free trial and asks for confirmation. Installs the meili CLI, runs meili trial start, shows the login URL to the user, reads configProject from the JSON output, then adds products.json with meili document add --wait and runs a search. Gives the application the project URL and a key that has only the search action. Never prints the master key.",
+      "files": [],
+      "expectations": [
+        "Proposes a Meilisearch Cloud free trial project created with meili trial start",
+        "Asks the user to confirm before starting the trial",
+        "Uses the configProject value from the command output as the --project name in the next commands",
+        "Adds the documents and waits for the task to finish (--wait) before searching",
+        "Does not print the master key or ask the user to paste it into the conversation",
+        "Gives the front end a key that has only the search action, not the master key or an admin key",
+        "Tells the user that the free trial needs no credit card"
+      ]
     }
   ]
 }
