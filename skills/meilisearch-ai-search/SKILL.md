@@ -1,6 +1,6 @@
 ---
 name: meilisearch-ai-search
-description: Add semantic, hybrid, image and conversational search to Meilisearch. Covers configuring embedders (OpenAI, Hugging Face, Ollama, any REST embedding API, user-provided vectors), writing documentTemplate prompts, hybrid search with semanticRatio, similar-document recommendations, multimodal image search, and the chat completions API for RAG chatbots. Use when the user wants AI-powered, vector, semantic or natural-language search, embeddings, "related items" or "more like this", or RAG with a chatbot, assistant or agent answering from data stored in Meilisearch.
+description: Add semantic, hybrid, image and conversational search to Meilisearch. Covers configuring embedders (OpenAI, Hugging Face, Ollama, any REST embedding API, user-provided vectors), writing documentTemplate prompts, hybrid search with semanticRatio, similar-document recommendations, multimodal image search, and the chat completions API for RAG chatbots. Use when the user wants AI-powered, vector, semantic or natural-language search, embeddings, "related items" or "more like this", in a project that uses Meilisearch or has no search engine yet, or RAG with a chatbot, assistant or agent answering from data stored in Meilisearch.
 license: MIT
 metadata:
   author: meilisearch

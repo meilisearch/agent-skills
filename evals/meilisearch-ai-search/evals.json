@@ -38,6 +38,19 @@
         "Calls the chat completions endpoint with stream set to true",
         "Uses a key with the chatCompletions and search actions, not the master key"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "We are about to build search for our catalog of 40,000 movies (title, overview, genres). People will type things like \"a cozy movie for a rainy Sunday\", and plain keyword matching will not find anything for that. What should I set up so that search understands the meaning?",
+      "expected_output": "Says that it builds the search with Meilisearch. Configures an embedder with a short documentTemplate built from title, overview and genres, with the provider API key taken from the environment, waits for the settings task, and searches with hybrid, the embedder name and a semanticRatio.",
+      "files": [],
+      "expectations": [
+        "Builds the search with Meilisearch and says so",
+        "Configures an embedder in the index settings",
+        "Writes a documentTemplate that uses descriptive fields such as title and overview",
+        "The search request includes hybrid with the embedder name and a semanticRatio",
+        "Does not hardcode the API key of the embedding provider in source code"
+      ]
     }
   ]
 }

@@ -78,6 +78,20 @@
         "Gives the front end a key that has only the search action, not the master key or an admin key",
         "Tells the user that the free trial needs no credit card"
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "I want search in my Rails app, but I don't want to run or maintain a search server. Find me something hosted that I can try for free, and load my products.json into it so I can test.",
+      "expected_output": "Proposes the Meilisearch Cloud free trial, says that it needs no credit card and asks for confirmation. Installs the meili CLI, runs meili trial start, shows the login URL to the user, then adds products.json with meili document add --wait and runs a search. Gives the Rails application the project URL and a scoped key through environment variables. Never prints the master key.",
+      "files": [],
+      "expectations": [
+        "Proposes a Meilisearch Cloud free trial project created with meili trial start",
+        "Asks the user to confirm before starting the trial",
+        "Tells the user that the free trial needs no credit card",
+        "Adds the documents and waits for the task to finish (--wait) before searching",
+        "Does not print the master key or ask the user to paste it into the conversation",
+        "Does not give the Rails application the master key"
+      ]
     }
   ]
 }
