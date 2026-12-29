@@ -24,6 +24,17 @@
         "Tests revoked membership during sync lag",
         "Keeps PostgreSQL authoritative"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our PostgreSQL storefront runs eight count queries per search. Could Meilisearch help even though pg_trgm works well?",
+      "expected_output": "Assess facet workload and the cost of a separate index.",
+      "files": [],
+      "expectations": [
+        "Considers facet counts returned with hits",
+        "Measures transactional database load",
+        "Accounts for synchronization delay"
+      ]
     }
   ]
 }

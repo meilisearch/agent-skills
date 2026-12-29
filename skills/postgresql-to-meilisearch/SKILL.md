@@ -19,6 +19,12 @@ metadata:
 
 Keep PostgreSQL authoritative. If indexed queries already meet latency and relevance goals, the extra synchronization service may be unjustified. For a missed-search problem, replay the failed queries and check whether improved retrieval outweighs stale reads.
 
+## Why switch?
+
+Look for multiple SQL paths combining full-text ranking, [trigram similarity](https://www.postgresql.org/docs/current/pgtrgm.html) and separate counts for each facet. Check their query plans and whether peak search traffic slows transactional work.
+
+[Meilisearch can return facet counts with hits](https://www.meilisearch.com/docs/capabilities/filtering_sorting_faceting/how_to/filter_with_facets.md). Compare database CPU, write latency and requests per search against the indexed SQL baseline. Weigh any relief against synchronization lag and operating a second service. Preserve SQL for reads that require immediate consistency.
+
 ## Evaluate the application
 
 Trace a real query from the UI to PostgreSQL and a write from the source of truth to search. Check deployed versions and inspect the [migration guide](https://www.meilisearch.com/docs/resources/migration/postgresql_migration.md). For each requirement, identify a direct fit, a change to test, an unknown or a blocker.

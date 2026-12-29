@@ -19,6 +19,12 @@ metadata:
 
 Start with retrieval before calling the language model. Compare whether the correct source passage appears in the first five results. A better generated answer alone cannot establish that retrieval improved.
 
+## Why switch?
+
+Check how much code maintains [Qdrant hybrid queries](https://qdrant.tech/documentation/search/hybrid-queries/), candidate prefetch, fusion and typo correction. Qdrant already combines retrieval methods. The opportunity is to simplify a specific retrieval path.
+
+Try [Meilisearch hybrid ranking](https://www.meilisearch.com/docs/capabilities/hybrid_search/overview.md) with [built-in typo tolerance](https://www.meilisearch.com/docs/capabilities/full_text_search/overview.md). Compare misspelled titles, exact error messages and paraphrases separately. Identify code that can be removed without losing passage recall. Retain the existing approach if multi-stage reranking wins on critical queries.
+
 ## Evaluate the application
 
 Trace a real query from the UI to Qdrant and a write from the source of truth to search. Check deployed versions and inspect the [migration guide](https://www.meilisearch.com/docs/resources/migration/qdrant_migration.md). For each requirement, identify a direct fit, a change to test, an unknown or a blocker.

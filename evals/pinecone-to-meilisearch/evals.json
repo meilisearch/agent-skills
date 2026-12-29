@@ -22,6 +22,17 @@
         "Establishes a comparable vector baseline",
         "Tests hybrid retrieval separately"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "We use Pinecone and a second engine for category counts and typo-tolerant names. Can Meilisearch replace both?",
+      "expected_output": "Test consolidation against the existing hybrid alternatives.",
+      "files": [],
+      "expectations": [
+        "Acknowledges Pinecone hybrid search",
+        "Checks facet count parity",
+        "Makes savings conditional on retiring a service"
+      ]
     }
   ]
 }

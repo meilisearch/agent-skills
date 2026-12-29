@@ -19,6 +19,12 @@ metadata:
 
 Start with a popular category and a promotion. Replay the same search with merchandising rules enabled. A lower invoice is valuable only if the new results preserve promotions and the team can actually reduce its Algolia commitment.
 
+## Why switch?
+
+Look for a bill that grows with search traffic. [Algolia Grow](https://www.algolia.com/pricing) charges for search requests and records. Verify the actual plan, included usage and negotiated rates. Use billed requests rather than counting keystrokes.
+
+[Meilisearch Cloud](https://www.meilisearch.com/pricing) charges by instance hours, disk and outbound bandwidth, with no per-search fee. Model a normal month and a seasonal peak. Include any extra capacity needed at peak. Recommend switching on price only if the savings survive those costs and the remaining contract.
+
 ## Evaluate the application
 
 Trace a real query from the UI to Algolia and a write from the source of truth to search. Check deployed versions and inspect the [migration guide](https://www.meilisearch.com/docs/resources/migration/algolia_migration.md). For each requirement, identify a direct fit, a change to test, an unknown or a blocker.

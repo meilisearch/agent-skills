@@ -23,6 +23,17 @@
         "Tests a nearby but different identifier for false matches",
         "Does not guarantee equivalent tokenization"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our Elasticsearch autocomplete retries zero-result queries with fuzziness. What would Meilisearch improve?",
+      "expected_output": "Test whether built-in typo tolerance can retire the fallback without hurting exact matches.",
+      "files": [],
+      "expectations": [
+        "Recognizes the existing fuzzy search capability",
+        "Measures retries removed",
+        "Checks exact identifiers for regressions"
+      ]
     }
   ]
 }

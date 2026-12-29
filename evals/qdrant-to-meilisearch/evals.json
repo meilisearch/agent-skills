@@ -24,6 +24,17 @@
         "Tests title and body matches separately",
         "Treats removal of a vector as a separate change"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our Qdrant hybrid retrieval already handles keywords. Is there still a reason to try Meilisearch?",
+      "expected_output": "Check whether custom typo handling or fusion work can be removed without losing retrieval quality.",
+      "files": [],
+      "expectations": [
+        "Recognizes existing hybrid support",
+        "Tests misspelled titles",
+        "Preserves a stronger existing reranking path"
+      ]
     }
   ]
 }

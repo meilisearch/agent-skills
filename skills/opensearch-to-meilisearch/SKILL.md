@@ -19,6 +19,12 @@ metadata:
 
 Pilot the help center alone. Keep the dashboards running and price the remaining cluster. Compare error-code lookups and natural-language questions before deciding whether the new search path earns its maintenance cost.
 
+## Why switch?
+
+Look for score normalization, query fusion or application-side merging that the team repeatedly tunes. [OpenSearch supports both search pipelines and query-level fusion](https://docs.opensearch.org/latest/query-dsl/compound/hybrid/). Check the deployed version and whether simplifying the existing query would solve the problem.
+
+[Meilisearch hybrid search](https://www.meilisearch.com/docs/capabilities/hybrid_search/overview.md) exposes the keyword and semantic balance through `semanticRatio`. Identify which processors or custom merge steps could disappear. Keep the current pipeline if its custom logic is essential to relevance.
+
 ## Evaluate the application
 
 Trace a real query from the UI to OpenSearch and a write from the source of truth to search. Check deployed versions and inspect the [source documentation](https://docs.opensearch.org/latest/search-plugins/search-pipelines/index/). For each requirement, identify a direct fit, a change to test, an unknown or a blocker.

@@ -19,6 +19,12 @@ metadata:
 
 Keep MongoDB as the system of record. Trace one aggregation from search to the final result. If the slow part is a downstream lookup, replacing search alone may leave the bottleneck intact.
 
+## Why switch?
+
+Look for multiple [Atlas Search autocomplete mappings](https://www.mongodb.com/docs/search/indexes/field-types/autocomplete-type/) and query branches maintained for different fields. [Meilisearch prefix matching and typo tolerance](https://www.meilisearch.com/docs/capabilities/full_text_search/overview.md) may reduce this configuration.
+
+Replay short prefixes, misspelled names and exact matches. List the mappings and query branches that can actually be retired. Compare that maintenance saving with the new projection and change stream work. Keep Atlas Search if moving adds more complexity than it removes.
+
 ## Evaluate the application
 
 Trace a real query from the UI to MongoDB Atlas Search and a write from the source of truth to search. Check deployed versions and inspect the [migration guide](https://www.meilisearch.com/docs/resources/migration/mongodb_migration.md). For each requirement, identify a direct fit, a change to test, an unknown or a blocker.

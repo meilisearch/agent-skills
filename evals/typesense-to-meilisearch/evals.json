@@ -24,6 +24,17 @@
         "Compares facet counts",
         "Tests pagination after grouping"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our Typesense dataset is 80 GB but only 6 GB of fields are searchable. Will Meilisearch save us 80 GB of RAM?",
+      "expected_output": "Size the indexed subset and measure behavior under memory pressure.",
+      "files": [],
+      "expectations": [
+        "Distinguishes indexed fields from the total dataset",
+        "Tests rarely accessed items",
+        "Avoids guaranteeing memory savings"
+      ]
     }
   ]
 }

@@ -22,6 +22,17 @@
         "Checks the featured replica for separate ranking or merchandising logic",
         "Verifies ordering on representative queries"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our Algolia Grow traffic triples in December. Would switching to Meilisearch make that spike free?",
+      "expected_output": "Compare actual request and record charges with capacity and traffic costs.",
+      "files": [],
+      "expectations": [
+        "Checks the actual plan allowance",
+        "Includes peak capacity in the estimate",
+        "Does not promise a free traffic spike"
+      ]
     }
   ]
 }

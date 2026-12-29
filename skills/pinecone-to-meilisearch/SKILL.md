@@ -19,6 +19,12 @@ metadata:
 
 First check whether tenants reuse IDs. If two namespaces each contain document 42, importing both as 42 into a single index risks a collision. Prove identity and isolation before comparing retrieval quality or price.
 
+## Why switch?
+
+Check whether the app runs a separate product search service alongside Pinecone just for typo-tolerant names or category counts. [Pinecone also supports full-text and hybrid search](https://docs.pinecone.io/guides/search/search-overview). Check the deployed index and compare simplifying the existing stack first.
+
+Test [hybrid retrieval](https://www.meilisearch.com/docs/capabilities/hybrid_search/overview.md) with [facet counts](https://www.meilisearch.com/docs/capabilities/filtering_sorting_faceting/how_to/filter_with_facets.md) on the same catalog. Count a service as removable only if exact SKU lookup, misspellings, semantic discovery and filtered counts all pass. Include embedding costs that remain.
+
 ## Evaluate the application
 
 Trace a real query from the UI to Pinecone and a write from the source of truth to search. Check deployed versions and inspect the [source documentation](https://docs.pinecone.io/guides/data/implement-multitenancy). For each requirement, identify a direct fit, a change to test, an unknown or a blocker.

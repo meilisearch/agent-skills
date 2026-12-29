@@ -25,6 +25,17 @@
         "Controls for the embedding model",
         "Tests a keyword-only baseline"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "We already use OpenSearch hybrid queries with inline fusion. Does moving to Meilisearch eliminate a pipeline?",
+      "expected_output": "Identify the actual fusion path before claiming operational savings.",
+      "files": [],
+      "expectations": [
+        "Recognizes inline fusion",
+        "Does not count an absent pipeline as savings",
+        "Tests relevance before replacing fusion behavior"
+      ]
     }
   ]
 }

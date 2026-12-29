@@ -22,6 +22,17 @@
         "Plans a consistent rebuild or equivalent reconciliation",
         "Handles missed deletes"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "We maintain Atlas Search autocomplete mappings for six fields. Why move this to Meilisearch?",
+      "expected_output": "Compare fewer autocomplete branches with added data synchronization.",
+      "files": [],
+      "expectations": [
+        "Tests partial and exact names",
+        "Identifies configuration that could be retired",
+        "Includes the cost of keeping a second index synchronized"
+      ]
     }
   ]
 }

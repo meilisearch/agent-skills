@@ -19,6 +19,12 @@ metadata:
 
 Separate product search from reporting. If finance still needs the same cluster capacity, count no infrastructure savings. Check whether a smaller query builder or better handling of misspellings would justify maintaining two systems.
 
+## Why switch?
+
+Look for repeated [fuzzy match settings](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query), separate autocomplete queries and fallback retries. [Meilisearch includes typo tolerance and prefix matching](https://www.meilisearch.com/docs/capabilities/full_text_search/overview.md). The potential gain is fewer query paths to maintain.
+
+Replay misspellings, partial names and exact identifiers with the current configuration and Meilisearch defaults. Count retries eliminated and intended products returned in the top five. If the existing query is already simple and accurate, give this argument little weight.
+
 ## Evaluate the application
 
 Trace a real query from the UI to Elasticsearch and a write from the source of truth to search. Check deployed versions and inspect the [migration guide](https://www.meilisearch.com/docs/resources/migration/elasticsearch_migration.md). For each requirement, identify a direct fit, a change to test, an unknown or a blocker.

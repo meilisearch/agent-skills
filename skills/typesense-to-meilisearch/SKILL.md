@@ -19,6 +19,12 @@ metadata:
 
 Compare one real collection first. If per-language weighting currently requires branching code, test whether the same products rank well with fewer settings. Check exact product codes and short prefixes separately in each language.
 
+## Why switch?
+
+Check whether RAM for the [Typesense search indexes](https://typesense.org/docs/guide/system-requirements.html) forces a larger instance as the catalog grows. Measure indexed fields separately from stored documents. Check whether dropping unused indexed fields would avoid the upgrade.
+
+[Meilisearch uses memory-mapped storage](https://www.meilisearch.com/docs/resources/internals/storage.md). A smaller memory budget may work when queries repeatedly touch a subset of the catalog. Measure peak memory during indexing and p95 for both popular and rarely accessed items on equivalent hardware. Disk reads can erase the benefit.
+
 ## Evaluate the application
 
 Trace a real query from the UI to Typesense and a write from the source of truth to search. Check deployed versions and inspect the [source documentation](https://typesense.org/docs/latest/api/search.html). For each requirement, identify a direct fit, a change to test, an unknown or a blocker.
