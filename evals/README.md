@@ -56,3 +56,4 @@ A full run of every skill starts about 160 agent sessions and as many grader ses
 - Make each expectation a single statement that can be checked as true or false.
 - Do not require one design when several are valid. Say in the prompt what the user wants, or accept each valid option in the expectation.
 - Cover the mistakes agents make without the skill. Those are the reason the skill exists. An eval that passes as often without the skill as with it measures nothing: replace it with a harder case.
+- The exception is an eval that checks what the skills must not do, such as replacing a search engine that is already in place. It passes without the skills, so read only its "with" results.

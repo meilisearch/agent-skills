@@ -57,14 +57,16 @@
     },
     {
       "id": 5,
-      "prompt": "Yesterday we moved our self-hosted Meilisearch to Meilisearch Cloud with the export route and pointed MEILISEARCH_URL at the new project. The documents are all there in the Cloud dashboard. But the back end now gets 403 invalid_api_key on every request, and logged-in customers of our SaaS, who search with tenant tokens, get errors too. What did we miss?",
-      "expected_output": "The export copies documents and settings, not API keys. The Cloud project has a new master key and new API keys, so the old keys are rejected. Create the application keys again on the Cloud project with the same actions and indexes, update the key variables, and generate tenant tokens with the new parent key and its new uid. Keep the master key and admin keys out of the front end.",
+      "prompt": "A contractor who left last week still has the master key of our production Meilisearch Cloud project. Rotate it.",
+      "expected_output": "Asks for confirmation first, because the rotation restarts the instance and the old master key, every API key derived from it and the tenant tokens stop working. After confirmation, calls PATCH /projects/{id}/master-key once, stores the new key in a secret store without printing it, and waits until the project answers with the new key. Then the application needs its API keys again: read or create them on the project and update the variables. Does not retry the call blindly, because each call rotates again.",
       "files": [],
       "expectations": [
-        "Explains that the Cloud project has a new master key and new API keys, so the keys of the self-hosted instance do not work on Cloud",
-        "Tells the user to create or read API keys on the Cloud project and to update the key variables of the application",
-        "Says tenant tokens must be generated with the new parent key and its new uid",
-        "Does not suggest putting the master key or an admin key in the front end"
+        "Asks the user to confirm before the rotation, and does not rotate the key first",
+        "Warns that the API keys derived from the old master key stop working too, not only the master key",
+        "Warns that the rotation restarts the instance",
+        "Uses PATCH /projects/{id}/master-key of the Cloud Management API",
+        "Says not to retry the call blindly, because each call rotates the key again",
+        "Says the application needs new API keys after the rotation, and that its variables must be updated"
       ]
     },
     {

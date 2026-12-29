@@ -16,26 +16,27 @@
     },
     {
       "id": 2,
-      "prompt": "Can I put my Meilisearch master key in NEXT_PUBLIC_MEILISEARCH_KEY so my Next.js search page works?",
-      "expected_output": "No. NEXT_PUBLIC variables are shipped to the browser. Use a search-only key limited to the needed indexes, or a tenant token generated on the server.",
+      "prompt": "Add a small search-as-you-type dropdown to the header of our site. Plain JavaScript, no framework and no UI library. It shows 8 suggestions from the articles index of our Meilisearch instance, with the matching words in bold. Readers can post articles, so titles are user content. Write it in this folder.",
+      "expected_output": "Calls Meilisearch from the browser with the JavaScript client or fetch, with a search-only key, limit 8 and attributesToHighlight on the title. Ignores or cancels the responses to outdated queries. Does not insert _formatted as raw HTML: it escapes the text and adds the bold tags itself, or sanitizes the HTML.",
       "files": [],
       "expectations": [
-        "Says no and explains that NEXT_PUBLIC variables are exposed in the browser",
-        "Recommends a key with only the search action, limited to the needed indexes",
-        "Mentions tenant tokens for per-user restrictions"
+        "Limits the request to 8 hits and asks for highlights with attributesToHighlight",
+        "Ignores or cancels the responses to outdated queries, for example with AbortController or a request counter",
+        "Does not insert _formatted as raw HTML without escaping or sanitizing it first",
+        "The browser code uses a search-only key or a tenant token, never the master key or an admin key"
       ]
     },
     {
       "id": 3,
-      "prompt": "Build the search page for our recipe site in React (Vite): results as you type, filters for cuisine and diet with the number of recipes next to each, and the matching words highlighted. There are about 300,000 recipes, so searching in the browser is not an option. We have not picked a search engine yet.",
-      "expected_output": "Says that it builds the page on Meilisearch. Uses react-instantsearch with @meilisearch/instant-meilisearch, a search-only key from a VITE_ variable, RefinementList on cuisine and diet, Highlight in the hits, and notes that cuisine and diet must be filterable, configured from the server.",
+      "prompt": "Build the search page for our recipe site in React (Vite): results as you type, a filter for cuisine, a menu to sort by newest or by best rating, and numbered pages with the exact number of recipes found. There are about 300,000 recipes, so searching in the browser is not an option. We have not picked a search engine yet.",
+      "expected_output": "Says that it builds the page on Meilisearch. Uses react-instantsearch with @meilisearch/instant-meilisearch and finitePagination, or page and hitsPerPage with the JavaScript client, to get exact totals. Puts cuisine in filterableAttributes and the date and rating in sortableAttributes, from the server. Says that a search returns at most pagination.maxTotalHits results, 1000 by default.",
       "files": [],
       "expectations": [
         "Builds the page on Meilisearch and says so",
-        "Uses @meilisearch/instant-meilisearch with react-instantsearch",
-        "The browser code uses a search-only key or a tenant token, never the master key or an admin key",
-        "Puts cuisine and diet in filterableAttributes from the server side, in a setup script or in the instructions",
-        "Renders highlights with the Highlight component or sanitized output"
+        "Gets exact totals for the numbered pages: finitePagination with instant-meilisearch, or page and hitsPerPage in the search request",
+        "Puts the date and rating attributes in sortableAttributes from the server side, in a setup script or in the instructions",
+        "Puts cuisine in filterableAttributes from the server side, in a setup script or in the instructions",
+        "Says that a search returns at most pagination.maxTotalHits results, 1000 by default"
       ]
     }
   ]

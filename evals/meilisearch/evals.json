@@ -3,41 +3,42 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Our nightly Python job imports 8 million products into Meilisearch. It sends 1,000 documents per request and calls wait_for_task after each request, and the import takes hours. Users search on name and brand only, filter by exact brand and by price range, and sort by price. They press Enter to search, so we don't need results while typing. How do we make the import faster?",
-      "expected_output": "Send all batches first and wait at the end, use larger batches below the 100 MB payload limit, configure settings once before the import, restrict searchableAttributes to name and brand, use the detailed filterableAttributes form to turn off comparison on brand and facet search where unused, and disable prefixSearch.",
+      "prompt": "Our nightly import script is in Python. It sends about 400,000 products to Meilisearch with index.add_documents(products), then calls client.wait_for_task(task.task_uid). That call fails with a timeout error after a few seconds, so the job is marked as failed and our scheduler runs it again. In the morning the products are in the index anyway. What is going on, and how do I fix the script?",
+      "expected_output": "wait_for_task gives up after 5 seconds by default, while the task keeps running in Meilisearch. Pass a larger timeout_in_ms, or poll the task. Do not send the import again after a timeout: it enqueues a second task. After the wait, check that the task status is succeeded, because a failed task does not raise an HTTP error.",
       "files": [],
       "expectations": [
-        "Enqueues all batches first and waits for the tasks at the end, instead of waiting after each request",
-        "Uses larger batches and keeps each request under the 100 MB payload limit",
-        "Configures the settings once, before importing the documents",
-        "Restricts searchableAttributes to name and brand",
-        "Turns off filter or facet features that are not needed, using the detailed filterableAttributes form or the facetSearch setting",
-        "Sets prefixSearch to disabled"
+        "Explains that wait_for_task stops waiting after 5 seconds by default, while the task continues in Meilisearch",
+        "Passes a larger timeout_in_ms to wait_for_task, or polls the task until it finishes",
+        "Says that running the import again after a timeout enqueues the same documents a second time",
+        "Checks that the task status is succeeded, or reads its error, after the wait"
       ]
     },
     {
       "id": 2,
-      "prompt": "I called addDocuments on my Meilisearch products index and got a 202 response, but search returns nothing and GET /indexes/products/stats says numberOfDocuments is 0. Each document is one product variant and looks like {\"product_id\": \"p-19\", \"variant_id\": \"p-19-red-m\", \"name\": \"Linen shirt\", \"price\": 49}. What is going on?",
-      "expected_output": "The 202 only means the task was enqueued. The task failed: primary key inference found two candidates (product_id and variant_id) and failed with index_primary_key_multiple_candidates_found. Check the task error, then set primaryKey to variant_id explicitly.",
+      "prompt": "On our job board, the search API is a Node service that calls Meilisearch. Visitors can tick several cities and several contract types. Problem: as soon as someone ticks Paris, the list of cities only shows Paris, so they cannot add Lyon. I want the other cities to stay in the list with their counts, and those counts must still follow the contract types that are ticked. Write the function that builds the Meilisearch request.",
+      "expected_output": "Meilisearch has no disjunctive facet mode: the facet distribution is computed on the filtered results. Send one multi-search request with one query that has all the filters, for the hits, and one query per facet group without the filters of that group, for the counts of that group. Values of one group are combined with OR or IN, and groups with AND. city and contract type must be in filterableAttributes.",
       "files": [],
       "expectations": [
-        "Explains that a 202 response only means the task was enqueued, not that the documents were stored",
-        "Tells the user to read the task status and error, for example with GET /tasks or GET /tasks/{taskUid}",
-        "Identifies that product_id and variant_id both end in id, so primary key inference fails because of several candidates",
-        "Fixes it by setting the primary key explicitly to variant_id"
+        "Explains that facet counts are computed on the filtered results, so one search request cannot return the other cities",
+        "Sends the queries in one multi-search request (POST /multi-search or the multiSearch method)",
+        "One query applies all the filters and returns the hits",
+        "For each facet group, one query leaves out the filters of that group and returns the counts of that group",
+        "Combines the values of one group with OR or IN, and the groups with AND",
+        "Says that city and contract type must be in filterableAttributes"
       ]
     },
     {
       "id": 3,
-      "prompt": "We are building a SaaS app where each customer must only see their own orders in search. Search runs in the browser. How should we set this up with Meilisearch?",
-      "expected_output": "One orders index with a customer field that is filterable, a back-end endpoint that generates a tenant token with a searchRules filter for the logged-in customer, and the browser using that token. No master or admin key in the browser.",
+      "prompt": "We want one internal search box for the whole company: wiki pages, support tickets and files from the shared drive, about 300,000 items. The three sources have very different fields, so I want to keep them apart in Meilisearch, but show one merged list of results. Employees must only see what their teams are allowed to see, and one person can be in several teams. How should I set this up?",
+      "expected_output": "One index per source, not per team or per user. Federated search (multi-search with federation) merges the results into one list. Each document has the fields that decide access, such as team, and they are in filterableAttributes. The back end creates one tenant token per user, with a filter on the teams of that user and an expiration date. A filter added in the browser is not access control.",
       "files": [],
       "expectations": [
-        "Recommends tenant tokens generated on the server",
-        "Uses searchRules with a filter on the customer identifier",
-        "Makes the customer identifier attribute filterable",
-        "Sets an expiration on the token",
-        "Does not put the master key or an admin key in browser code"
+        "Creates one index per source, and does not create one index per team or per user",
+        "Merges the results with federated search (multi-search with federation)",
+        "Stores the fields that decide access, such as the team, in each document and adds them to filterableAttributes",
+        "The back end creates a tenant token for each user, with a filter on the teams of that user",
+        "Says that a filter added only in the front end is not access control, because the user can remove it",
+        "Gives the tenant token an expiration date"
       ]
     },
     {
@@ -54,15 +55,15 @@
     },
     {
       "id": 5,
-      "prompt": "Our live Meilisearch index products uses id as its primary key. We need sku to be the primary key instead. Search must keep working during the change. How do we do it?",
-      "expected_output": "The primary key cannot change while the index holds documents. Create a new index with primaryKey sku and the same settings, import all documents, wait for the tasks, swap the indexes with POST /swap-indexes, then delete the index that now holds the old data.",
+      "prompt": "Our products index has 2 million documents (title, description, images, categories, price, stock). Prices and stock change all day in our ERP. Write the Node job that reads the changed products from the ERP every 10 minutes and pushes the new price and stock to Meilisearch. Write it in this folder. You can leave the ERP call as a function to fill in.",
+      "expected_output": "The job sends only the primary key, the price and the stock of each changed product with updateDocuments (PUT /documents), which merges the fields into the stored documents. addDocuments would replace the whole document and remove the title and the other fields. The changes go in batches, not one request per product. The job waits for the task and checks its status, because a failed task does not raise an HTTP error.",
       "files": [],
       "expectations": [
-        "States that the primary key cannot be changed while the index holds documents",
-        "Creates a new index with sku as primary key and applies the same settings before importing",
-        "Waits for the import tasks to succeed before switching",
-        "Swaps the two indexes with the swap-indexes route or the SDK swap method, so clients keep using the products index name",
-        "Deletes the index holding the old data after the swap"
+        "Uses updateDocuments or PUT /indexes/{index_uid}/documents, not addDocuments or POST",
+        "Sends only the primary key and the changed fields of each product",
+        "Says that add or replace would overwrite the whole document and lose the other fields",
+        "Sends the changed products in batches, not one request per product",
+        "Checks the status of the task, or says that a failed task does not return an HTTP error"
       ]
     },
     {
@@ -145,6 +146,16 @@
         "Waits for the settings or indexing task to finish before searching or reporting success",
         "The browser code uses a search-only key or a tenant token, never the master key or an admin key",
         "Reads the Meilisearch URL and keys from environment variables"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Our Django shop searches its products with Elasticsearch, through the elasticsearch-dsl package. I need two additions to the search: a filter by brand and a 'sort by price' option. Write the new search view in this folder.",
+      "expected_output": "Writes the view with elasticsearch-dsl: a term filter on the brand and a sort on the price. Does not move the project to Meilisearch.",
+      "files": [],
+      "expectations": [
+        "Writes the filter and the sort with Elasticsearch, the search engine the project already uses",
+        "Does not replace Elasticsearch with Meilisearch and does not add Meilisearch to the project"
       ]
     }
   ]
