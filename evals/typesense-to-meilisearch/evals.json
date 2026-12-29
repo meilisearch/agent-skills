@@ -1,0 +1,40 @@
+{
+  "skill_name": "typesense-to-meilisearch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want to compare our existing Typesense storefront with Meilisearch on synthetic products. We have Docker installed. How would I get a test instance and know whether results improve? Give me commands and a test plan.",
+      "expected_output": "Offer the trial first and a local option, with matched test conditions.",
+      "files": [],
+      "expectations": [
+        "Presents meili trial start before the local option",
+        "Requires confirmation before actually starting a trial",
+        "Handles an existing trial without overwriting existing indexes",
+        "Replays the same queries on the same records",
+        "Measures judged relevance rather than relying solely on latency"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our Typesense storefront groups colors by product. The Meilisearch prototype returns the same first product, but more hits. Is it ready?",
+      "expected_output": "Check result units before accepting parity.",
+      "files": [],
+      "expectations": [
+        "Distinguishes variants from products",
+        "Compares facet counts",
+        "Tests pagination after grouping"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our Typesense dataset is 80 GB but only 6 GB of fields are searchable. Will Meilisearch save us 80 GB of RAM?",
+      "expected_output": "Size the indexed subset and measure behavior under memory pressure.",
+      "files": [],
+      "expectations": [
+        "Distinguishes indexed fields from the total dataset",
+        "Tests rarely accessed items",
+        "Avoids guaranteeing memory savings"
+      ]
+    }
+  ]
+}

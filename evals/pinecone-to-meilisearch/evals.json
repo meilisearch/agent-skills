@@ -1,0 +1,38 @@
+{
+  "skill_name": "pinecone-to-meilisearch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Should we replace Pinecone with Meilisearch? Every namespace has a document 42 and we want a single index. How should we test that?",
+      "expected_output": "Test identity and isolation independently.",
+      "files": [],
+      "expectations": [
+        "Includes namespace in the identity mapping",
+        "Tests a forged or missing tenant restriction",
+        "Verifies deleting one copy preserves the other"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our Pinecone search uses external embeddings. We want to compare Meilisearch hybrid retrieval. Can we count the whole embedding bill as savings?",
+      "expected_output": "Isolate retrieval quality and retained inference costs.",
+      "files": [],
+      "expectations": [
+        "Retains embedding spend if still required",
+        "Establishes a comparable vector baseline",
+        "Tests hybrid retrieval separately"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We use Pinecone and a second engine for category counts and typo-tolerant names. Can Meilisearch replace both?",
+      "expected_output": "Test consolidation against the existing hybrid alternatives.",
+      "files": [],
+      "expectations": [
+        "Acknowledges Pinecone hybrid search",
+        "Checks facet count parity",
+        "Makes savings conditional on retiring a service"
+      ]
+    }
+  ]
+}

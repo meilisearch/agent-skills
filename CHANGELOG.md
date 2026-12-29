@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added standalone migration skills for Elasticsearch, Algolia, OpenSearch, Typesense, PostgreSQL, MongoDB Atlas Search, Pinecone and Qdrant. Each assesses the potential gains, guides a Cloud or local pilot and plans a reversible rollout.
+
 ## 0.1.1
 
 - README: the "Repository layout" section is removed, because the `plugin` branch does not hold these folders (see the layout in `AGENTS.md`). The Meilisearch Cloud MCP announcement no longer tells the reader to add a server.
