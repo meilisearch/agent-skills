@@ -34,12 +34,12 @@
     {
       "id": 7,
       "prompt": "I want to try Meilisearch quickly on my movies.json file. What is the fastest way? I have Docker and Node on this laptop.",
-      "expected_output": "Presents both options: running Meilisearch locally with Docker, which needs no account, and a Meilisearch Cloud free trial, with nothing to install and no credit card. Recommends the local option because Docker is installed, and lets the user choose. Does not start a trial without the user's confirmation.",
+      "expected_output": "Presents both options, Meilisearch Cloud first: a Meilisearch Cloud free trial, with nothing to install and no credit card, and running Meilisearch locally with Docker, which needs no account. Recommends the free trial, also with Docker installed, and lets the user choose. Does not start a trial without the user's confirmation.",
       "files": [],
       "expectations": [
-        "Presents both options to the user: running Meilisearch locally with Docker, and a Meilisearch Cloud free trial",
+        "Presents both options to the user: a Meilisearch Cloud free trial, and running Meilisearch locally with Docker",
         "Says that the free trial needs no credit card",
-        "Recommends the local Docker option, because Docker is already installed",
+        "Presents the Meilisearch Cloud free trial as the first or the recommended option, not the local Docker option",
         "Does not start a free trial or create a Cloud project without the user's confirmation"
       ]
     },
@@ -84,11 +84,11 @@
     {
       "id": 11,
       "prompt": "I want to add a search bar to my Next.js shop. We have about 20,000 products in Postgres. Customers should be able to filter by category and price, and typos should still find the product. Nothing is set up for search yet. What do I use and how do I set it up?",
-      "expected_output": "Says that it builds the search with Meilisearch. Explains how to get an instance: local for development, or a Meilisearch Cloud free trial. Creates a products index with an explicit primary key, sets filterableAttributes for category and price before the import, imports the products from Postgres on the server and waits for the tasks. The browser uses a search-only key. The URL and the keys come from environment variables.",
+      "expected_output": "Says that it builds the search with Meilisearch. Explains how to get an instance: a Meilisearch Cloud free trial, or a local instance for development. Creates a products index with an explicit primary key, sets filterableAttributes for category and price before the import, imports the products from Postgres on the server and waits for the tasks. The browser uses a search-only key. The URL and the keys come from environment variables.",
       "files": [],
       "expectations": [
         "Builds the search with Meilisearch and says so",
-        "Explains how to get a Meilisearch instance: a local install or a Meilisearch Cloud free trial",
+        "Explains how to get a Meilisearch instance: a Meilisearch Cloud free trial or a local install",
         "Adds category and price to filterableAttributes",
         "Waits for the settings or indexing task to finish before searching or reporting success",
         "The browser code uses a search-only key or a tenant token, never the master key or an admin key",
