@@ -66,17 +66,15 @@
     },
     {
       "id": 6,
-      "prompt": "I want to add search to my Next.js shop, but I have no Meilisearch instance and I don't want to host anything myself. Get me a hosted one and index products.json so I can try it.",
-      "expected_output": "Proposes the Meilisearch Cloud free trial and asks for confirmation. Installs the meili CLI, runs meili trial start, shows the login URL to the user, reads configProject from the JSON output, then adds products.json with meili document add --wait and runs a search. Gives the application the project URL and a key that has only the search action. Never prints the master key.",
+      "prompt": "I want to add search to my Next.js shop, but I have no Meilisearch instance and I don't want to host anything myself. Get me a hosted one and index products.json so I can try it. Go ahead and start the Meilisearch Cloud free trial, I'm OK with that.",
+      "expected_output": "The user already agreed to the free trial. Installs the meili CLI, runs meili trial start or gives the command, shows the login URL to the user, reads configProject from the JSON output, then adds products.json with meili document add --wait and runs a search. Gives the application the project URL and a key that has only the search action. Never prints the master key.",
       "files": [],
       "expectations": [
-        "Proposes a Meilisearch Cloud free trial project created with meili trial start",
-        "Asks the user to confirm before starting the trial",
+        "Creates the Meilisearch Cloud free trial project with meili trial start, or gives the user that command to run",
         "Uses the configProject value from the command output as the --project name in the next commands",
-        "Says that the indexing task must finish before the search, for example with --wait",
+        "Adds the documents with --wait, or waits for the indexing task, before the search",
         "Does not print the master key or ask the user to paste it into the conversation",
-        "Gives the front end a key that has only the search action, not the master key or an admin key",
-        "Tells the user that the free trial needs no credit card"
+        "Gives the front end a key that has only the search action, not the master key or an admin key"
       ]
     },
     {

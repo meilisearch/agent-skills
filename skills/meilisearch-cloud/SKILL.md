@@ -143,7 +143,8 @@ Use this when the user wants to move a local or self-hosted instance to Cloud, o
 - The source instance must run Meilisearch v1.16 or later.
 - `meili teleport` does the whole migration in one command, but it asks questions, so an agent cannot run it. Ask the user to run it, or run the same steps without questions: `meili trial start` (or `meili project add`), then `meili export --project SOURCE --project-destination CLOUD_PROJECT --wait`.
 - Ask the user before you create the Cloud project and before you start the export.
-- Compare `numberOfDocuments` for every index on both sides before you switch the application.
+- The export task ends when the source has sent the data. Cloud then indexes it. Wait until the Cloud project has no `enqueued` or `processing` task.
+- Then compare `numberOfDocuments` for every index on both sides before you switch the application.
 - The Cloud project has a new master key and new API keys. The application needs the new URL and new keys, and tenant tokens must be signed with a new key.
 
 Every step, the `POST /export` path and the checklist for switching the application: [references/migration.md](references/migration.md).

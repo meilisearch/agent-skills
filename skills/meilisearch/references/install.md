@@ -90,6 +90,14 @@ export MEILISEARCH_ADMIN_KEY="$(curl -s "$MEILISEARCH_URL/keys" \
   | jq -r '.results[] | select(.name == "Default Admin API Key") | .key')"
 ```
 
+Without `jq`, use Node.js:
+
+```bash
+export MEILISEARCH_ADMIN_KEY="$(curl -s "$MEILISEARCH_URL/keys" \
+  -H "Authorization: Bearer $MEILI_MASTER_KEY" \
+  | node -pe 'JSON.parse(require("fs").readFileSync(0)).results.find((k) => k.name === "Default Admin API Key").key')"
+```
+
 Front ends need a key that can only search. Use the same command with `Default Search API Key`, or create a scoped key. See [security.md](security.md).
 
 Do not print the keys in the conversation. Write them to the `.env` file of the application.

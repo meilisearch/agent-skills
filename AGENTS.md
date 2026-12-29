@@ -36,7 +36,7 @@ Writing style: short sentences, active voice, one idea per sentence, tables for 
 1. Edit the skill and its references.
 2. Add or update evals in `evals/<name>/evals.json` when behavior should change.
 3. Run `npm run validate`.
-4. Run the evals with and without the skill when the change is significant: `npm run evals -- --skill <name>` (see `evals/README.md`).
+4. Run the evals with and without the skill when the change is significant: `npm run evals -- --skill <name>` (see `evals/README.md`). Ask the developer before you start a run: it starts many Claude Code sessions on their account.
 
 ## Versions
 

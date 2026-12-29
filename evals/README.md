@@ -47,7 +47,7 @@ How grading works:
 - Each expectation passes only with quoted evidence.
 - Read the failing verdicts in `grading.json` before acting on a score. A strict grader or an ambiguous expectation can fail a valid answer.
 
-A full run of every skill costs a few US dollars with Sonnet.
+A full run of every skill starts about 160 agent sessions and as many grader sessions on the Claude Code account of the person who runs it. With Sonnet, that is about 11 US dollars of usage. An AI agent must ask the developer before it starts a run.
 
 ## Writing good evals
 

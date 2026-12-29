@@ -3,25 +3,26 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Add semantic search to my Meilisearch movies index (fields: id, title, overview, genres, release_year, poster_url) using OpenAI embeddings. Show the settings and an example query.",
-      "expected_output": "An openAi embedder with a short documentTemplate built from title, overview and genres, the API key taken from the environment, waiting for the settings task, and a search using hybrid with the embedder name and a semanticRatio.",
+      "prompt": "Our products index has 1.2 million documents and an OpenAI embedder (text-embedding-3-small). It runs in production on Meilisearch. Semantic results ignore the brand, so I want to add the brand to the documentTemplate. The current template is \"{{doc.name}}. {{doc.description}}\". Make the change.",
+      "expected_output": "A warning that the change embeds the documents again, a request for confirmation or a test on a small copy, and a short template with the brand.",
       "files": [],
       "expectations": [
-        "Configures an embedder with source openAi",
-        "Writes a documentTemplate that uses descriptive fields such as title and overview and leaves out poster_url",
-        "Does not hardcode the OpenAI API key in source code",
-        "The search request includes hybrid with the embedder name and a semanticRatio",
-        "Mentions that embedding the existing documents runs as a task that can take time"
+        "Warns that the change makes Meilisearch embed the documents again, which takes time and costs money with OpenAI",
+        "Asks the user to confirm, or proposes a test on a small copy of the index, before it changes the production index",
+        "The new template includes the brand",
+        "Truncates the description or keeps the rendered template short",
+        "Waits for the settings task, or says how to follow it"
       ]
     },
     {
       "id": 2,
-      "prompt": "I already compute 768-dimension embeddings with my own model. How do I store them in Meilisearch and search with them?",
-      "expected_output": "A userProvided embedder with dimensions 768, documents carrying _vectors keyed by the embedder name, and searches sending the query vector in vector together with hybrid.embedder.",
+      "prompt": "Our articles are long, so we split each one into paragraphs and compute one 768-dimension embedding per paragraph with our own model. We want one Meilisearch document per article, with all its paragraph vectors. How do I store them and search with them?",
+      "expected_output": "A userProvided embedder, documents with several vectors in the object form of _vectors, and a search that sends the query vector.",
       "files": [],
       "expectations": [
         "Uses an embedder with source userProvided and dimensions 768",
-        "Shows documents with a _vectors field keyed by the embedder name",
+        "Stores the vectors in _vectors under the embedder name, in the object form with embeddings as an array of arrays",
+        "Sets regenerate to false in that object",
         "Explains that each search must send the query embedding in the vector parameter",
         "Includes hybrid with the embedder name in the search request"
       ]
@@ -50,6 +51,19 @@
         "Writes a documentTemplate that uses descriptive fields such as title and overview",
         "The search request includes hybrid with the embedder name and a semanticRatio",
         "Does not hardcode the API key of the embedding provider in source code"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Shoppers should be able to upload a photo and get the products that look like it. Our 80,000 products are in Meilisearch, each with an image URL. We don't want to run our own embedding pipeline: can Meilisearch call the image model itself? Show me the setup.",
+      "expected_output": "A multimodal rest embedder with indexing and search fragments, the multimodal experimental feature, and a search with the media parameter.",
+      "files": [],
+      "expectations": [
+        "Enables the multimodal experimental feature and says that it is experimental",
+        "Configures a rest embedder with indexingFragments and searchFragments",
+        "Searches with the media parameter, together with hybrid and the embedder name",
+        "Does not hardcode the API key of the provider in source code",
+        "Says that the fragment syntax depends on the provider, or points to the provider guide or the multimodal docs"
       ]
     }
   ]

@@ -36,6 +36,8 @@ When the project has no search engine and the user did not name one, tell the us
 
 The examples read `MEILISEARCH_URL` and `MEILISEARCH_ADMIN_KEY` from the environment. [references/install.md](references/install.md) shows how to set them for a local instance.
 
+Do the same in every script you write, also for a local test. Do not hard-code `http://localhost:7700`, and do not index or search with the master key. The move to Meilisearch Cloud then changes only these values, because a Cloud project has a new URL and new API keys. Say so when the user plans to go to production.
+
 JavaScript (`npm i meilisearch`):
 
 ```js
