@@ -114,5 +114,5 @@ To rebuild an index with new settings or a new data model without serving partia
 - Add or replace documents: https://www.meilisearch.com/docs/reference/api/documents/add-or-replace-documents.md
 - Add or update documents: https://www.meilisearch.com/docs/reference/api/documents/add-or-update-documents.md
 - Delete documents by filter: https://www.meilisearch.com/docs/reference/api/documents/delete-documents-by-filter.md
-- Primary key: https://www.meilisearch.com/docs/learn/getting_started/primary_key.md
+- Primary key: https://www.meilisearch.com/docs/resources/internals/primary_key.md
 - Get a task: https://www.meilisearch.com/docs/reference/api/async-task-management/get-task.md

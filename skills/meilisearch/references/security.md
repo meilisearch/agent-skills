@@ -111,6 +111,6 @@ The attribute used in the filter (`customer_id` above) must be in `filterableAtt
 
 ## Docs
 
-- Basic security: https://www.meilisearch.com/docs/learn/security/basic_security
+- Basic security: https://www.meilisearch.com/docs/resources/self_hosting/security/basic_security.md
 - Create an API key: https://www.meilisearch.com/docs/reference/api/keys/create-api-key.md
 - Tenant token payload: https://www.meilisearch.com/docs/capabilities/security/advanced/tenant_token_payload.md

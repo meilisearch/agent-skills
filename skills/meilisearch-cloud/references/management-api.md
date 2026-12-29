@@ -106,10 +106,12 @@ Codes worth handling:
 | `project_update_same_version` | 422 | The project already runs this version |
 | `project_update_downgrade_not_allowed` | 422 | Versions cannot go down |
 | `project_manual_update_disabled` | 423 | Upgrades are disabled for this project. The user must contact support |
+| `project_master_key_rotation_unavailable` | 423 | The master key can be rotated only while the project is `running` or `failed` |
 | `change_plan_resource_invalid` | 422 | The project cannot move to this resource, or already uses it |
 | `change_plan_downgrade_not_allowed` | 422 | A resource-based project cannot move to a smaller resource |
 | `change_plan_region_invalid` | 422 | Plan changes must stay in the same region |
-| `project_billing_information_missing`, `project_payment_method_missing`, `project_billing_address_missing`, `user_not_verified` | 422 or 403 | The account needs billing details or a verified email in the dashboard |
+| `project_billing_information_missing`, `project_payment_method_missing`, `project_billing_address_missing`, `user_not_verified` | 422 | The account needs billing details or a verified email in the dashboard |
+| `user_not_entitled_to_free_trial` | 422 | The account cannot start a free trial now |
 | `rate_limited` | 429 | Wait for `Retry-After` seconds |
 
 Full list: https://www.meilisearch.com/docs/reference/management-api-errors.md

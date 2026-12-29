@@ -19,7 +19,7 @@
 
 Settings updates are tasks: wait for them before relying on the new behavior.
 
-Changing `searchableAttributes`, `filterableAttributes`, `sortableAttributes` or embedders re-indexes every document. Plan these changes before a large import, or use the swap pattern in [indexing.md](indexing.md).
+These settings re-index every document when they change: `searchableAttributes`, `filterableAttributes`, `sortableAttributes`, `embedders`, `synonyms`, `stopWords`, `typoTolerance`, `dictionary`, `separatorTokens`, `nonSeparatorTokens`, `proximityPrecision` and `wordPosition`. `displayedAttributes` and `rankingRules` do not. Plan these changes before a large import, or use the swap pattern in [indexing.md](indexing.md).
 
 ## All settings and defaults
 
@@ -109,4 +109,5 @@ When imports are slow and some features are not used:
 
 ## Docs
 
-- All settings: https://www.meilisearch.com/docs/reference/api/settings.md
+- All settings: https://www.meilisearch.com/docs/reference/api/settings/list-all-settings.md
+- Settings that re-index every document: https://www.meilisearch.com/docs/capabilities/indexing/advanced/indexing_best_practices.md
