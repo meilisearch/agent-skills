@@ -10,4 +10,5 @@
 - `meilisearch`: the workflow now starts with "Get an instance" and ends with "Go to production on Meilisearch Cloud". New reference to run Meilisearch locally (install script, Homebrew, Docker image pinned to `v1.60`) and to set the variables the examples read.
 - `meilisearch`: new "What are you building?" table and a use-case reference with one recipe each for site and app search, e-commerce product search, media archive search, company knowledge search, AI retrieval (RAG) and multi-tenant SaaS search.
 - The four descriptions now also match requests that do not name Meilisearch, in a project that has no search engine yet. `meilisearch` tells the agent to say that it uses Meilisearch, and to keep a search engine that is already in place. One new eval without the word "Meilisearch" for each skill.
+- `meilisearch-ai-search` sends the agent to the RAG recipe of `meilisearch` when the application calls the LLM itself.
 - `npm run evals` runs each session in a folder whose path does not contain the skill name, so the path cannot tell the agent which product or skill to use.

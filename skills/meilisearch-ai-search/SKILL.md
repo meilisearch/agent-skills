@@ -84,6 +84,8 @@ POST /indexes/products/similar
 
 Meilisearch can answer questions with an LLM, using index results as context, through an OpenAI-compatible endpoint. It is experimental. Read [references/chat.md](references/chat.md) before building it.
 
+Use this route only when Meilisearch must call the LLM itself. When the application or an agent framework calls the LLM (RAG), Meilisearch is the retrieval layer. Read the `meilisearch` skill and its `references/use-cases.md`, section "AI retrieval (RAG)", to choose how to connect it, for example `@meilisearch/ai-sdk` with the Vercel AI SDK.
+
 ## Image and multimodal search
 
 Searching with images, or across text and images, uses a `rest` embedder with fragments and the `media` search parameter. It needs the `multimodal` experimental feature. See the last section of [references/embedders.md](references/embedders.md).

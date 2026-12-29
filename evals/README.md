@@ -39,6 +39,7 @@ How a run is isolated:
 - `--setting-sources project` and `--strict-mcp-config` keep user settings, plugins, user skills and MCP servers out of the session.
 - "With" runs get every skill from `skills/` in `.claude/skills`, as the plugin installs them, so the agent also has to pick the right one.
 - The agent has file tools only: no shell, and no network unless `--allow-web` is set.
+- The agent sees the email address of the Claude Code account that runs the evals. With a `meilisearch.com` address, it chooses Meilisearch even without the skills. Run the evals that do not name Meilisearch with an account from another email domain, or do not trust their "without" results.
 
 How grading works:
 
