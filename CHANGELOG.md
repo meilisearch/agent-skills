@@ -7,3 +7,4 @@
 - Evals for every skill and `npm run evals`, which runs them with and without the skills in isolated Claude Code sessions and grades the answers blind.
 - `meilisearch-cloud`: guide to migrate a local or self-hosted instance to Meilisearch Cloud with `meili teleport`, the scripted CLI steps or `POST /export`, with the checks to run and the URL and key changes that follow.
 - `meilisearch-cloud`: the free trial with `meili trial start` is now the default way to get a first Cloud project, with the three CLI installs, the first commands and how to give the application its URL and a scoped key.
+- `meilisearch`: the workflow now starts with "Get an instance" and ends with "Go to production on Meilisearch Cloud". New reference to run Meilisearch locally (install script, Homebrew, Docker image pinned to `v1.60`) and to set the variables the examples read.
