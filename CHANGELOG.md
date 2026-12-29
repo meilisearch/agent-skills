@@ -2,7 +2,7 @@
 
 ## 0.1.3
 
-- `meilisearch`: the admin key is read without `jq` with Node.js alone, instead of `curl` piped to `node`. `meilisearch-cloud`: the migration summary gives the export command only; the reference keeps the commands that create the Cloud project. The Claude plugin directory reported both passages as commands that download and run code.
+- `meilisearch`: the admin key is read without `jq` with Node.js alone, instead of `curl` piped to `node`. `meilisearch-cloud`: the migration summary gives its two steps in two sentences. The Claude plugin directory reported both passages as commands that download and run code.
 
 ## 0.1.2
 
