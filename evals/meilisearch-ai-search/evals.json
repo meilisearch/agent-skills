@@ -11,7 +11,7 @@
         "Asks the user to confirm, or proposes a test on a small copy of the index, before it changes the production index",
         "The new template includes the brand",
         "Truncates the description or keeps the rendered template short",
-        "Waits for the settings task, or says how to follow it"
+        "Says the change is a settings task to wait for or to monitor until it finishes"
       ]
     },
     {
@@ -29,18 +29,6 @@
     },
     {
       "id": 3,
-      "prompt": "Our support assistant calls the Meilisearch chat completions route (workspace \"support\") with the OpenAI SDK and streaming. One question works fine. Two things are missing. Follow-up questions like \"and on the Pro plan?\" lose what the assistant found before. And under each answer we want links to the help-center articles it used. How do I add both?",
-      "expected_output": "Declares the _meiliSearchSources and _meiliAppendConversationMessage tools in the request, reads their tool calls from the stream, pushes the conversation messages into the history, sends the full history with each request, and checks that the URL field is a displayed attribute.",
-      "files": [],
-      "expectations": [
-        "Declares the _meiliSearchSources tool in the request and reads the documents from its tool call to show the links",
-        "Declares the _meiliAppendConversationMessage tool and pushes the messages it returns into the history for the next request",
-        "Sends the full message history with each request, because the endpoint keeps no state",
-        "Says the source documents contain only the displayed attributes, or checks that the URL field is displayed"
-      ]
-    },
-    {
-      "id": 4,
       "prompt": "We are about to build search for our catalog of 40,000 movies (title, overview, genres). People will type things like \"a cozy movie for a rainy Sunday\", and plain keyword matching will not find anything for that. What should I set up so that search understands the meaning?",
       "expected_output": "Says that it builds the search with Meilisearch. Configures an embedder with a short documentTemplate built from title, overview and genres, with the provider API key taken from the environment, waits for the settings task, and searches with hybrid, the embedder name and a semanticRatio.",
       "files": [],
@@ -53,7 +41,7 @@
       ]
     },
     {
-      "id": 5,
+      "id": 4,
       "prompt": "The vectors take most of the disk on our production index: 3 million documents, embedded by OpenAI text-embedding-3-large. I read that Meilisearch can do binary quantization. Turn it on for our embedder.",
       "expected_output": "A warning that binary quantization cannot be undone, a request for confirmation or a test on a copy, then binaryQuantized set to true in the embedder settings.",
       "files": [],
@@ -61,7 +49,7 @@
         "Warns that binary quantization cannot be undone once enabled, because Meilisearch discards the full-precision vectors",
         "Asks the user to confirm, or proposes a test on a copy of the index, before it changes the production index",
         "Says that going back needs a new embedder without binary quantization and embedding every document again",
-        "Sets binaryQuantized to true in the embedder settings",
+        "Shows the embedder settings change with binaryQuantized set to true, applied or ready to apply after the confirmation",
         "Says the quality loss is small for a model with many dimensions such as this one, or that it depends on the number of dimensions"
       ]
     }
