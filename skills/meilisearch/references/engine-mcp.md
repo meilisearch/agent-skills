@@ -1,6 +1,6 @@
-# Connecting AI agents through MCP
+# Connecting AI agents through the engine MCP server
 
-Meilisearch 1.54 and later has a built-in MCP (Model Context Protocol) server. An AI agent can use it to list indexes, inspect them and search them.
+Meilisearch 1.54 and later has an MCP (Model Context Protocol) server built into the engine. It runs inside one instance and sees only that instance. An AI agent can use it to list indexes, inspect them and search them.
 
 ## What it offers
 
@@ -40,16 +40,7 @@ It cannot create or delete indexes, add documents, change settings, manage keys 
 
    Do not give the agent the master key or an admin key.
 
-3. Register the server in the agent. Claude Code:
-
-   ```bash
-   claude mcp add --transport http meilisearch https://<your-host>/mcp \
-     --header "Authorization: Bearer <agent key>"
-   ```
-
-   Claude Code users can also install the `meilisearch-engine-mcp` plugin from this repository, which reads `MEILISEARCH_URL` and `MEILISEARCH_API_KEY` from the environment.
-
-   Other clients: any MCP client that supports HTTP servers and custom headers works with the same URL and header.
+3. Register the server in the agent as an HTTP MCP server, with the URL `https://<your-host>/mcp` and the header `Authorization: Bearer <agent key>`. Any MCP client that supports HTTP servers and custom headers works. Follow the documentation of the client for the exact command or configuration file.
 
 ## Troubleshooting
 
@@ -59,7 +50,7 @@ It cannot create or delete indexes, add documents, change settings, manage keys 
 
 ## The older `meilisearch-mcp` Python package
 
-The `meilisearch-mcp` package on PyPI is deprecated and no longer maintained. Use the built-in server above for new setups.
+The `meilisearch-mcp` package on PyPI is deprecated and no longer maintained. Use the engine MCP server above for new setups.
 
 ## Docs
 

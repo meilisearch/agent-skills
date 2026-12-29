@@ -55,7 +55,7 @@ POST /keys
 | Browser, mobile app, public widget | A key with only `search`, limited to the needed indexes, or a tenant token |
 | Back end that indexes data | An admin key or a custom key with `documents.*`, `settings.*` and `tasks.get` |
 | CI, scripts, migrations | A custom key scoped to the indexes involved |
-| AI agent through MCP | A key with `indexes.get`, `documents.get` and `search` (see [mcp.md](mcp.md)) |
+| AI agent through the engine MCP server | A key with `indexes.get`, `documents.get` and `search` (see [engine-mcp.md](engine-mcp.md)) |
 
 Keep keys in environment variables or a secret manager. Never commit them, log them or print them in full.
 

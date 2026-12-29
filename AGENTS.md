@@ -7,7 +7,6 @@ This repository publishes the official Meilisearch Agent Skills. It is public: e
 - `skills/<name>/SKILL.md`: one skill per folder. Optional `references/` holds detail loaded on demand.
 - `evals/<name>/evals.json`: test prompts and expectations for each skill, in the skill-creator format.
 - `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json`: the Claude Code marketplace and the `meilisearch` plugin, which serves `skills/`.
-- `plugins/meilisearch-engine-mcp/`: a second plugin that connects the MCP server built into the Meilisearch engine.
 - `scripts/validate.mjs`: run with `npm run validate` after every change.
 
 ## Rules for skills
@@ -40,4 +39,4 @@ Writing style: short sentences, active voice, one idea per sentence, tables for 
 
 ## Versions
 
-`package.json`, `.claude-plugin/plugin.json`, `plugins/meilisearch-engine-mcp/.claude-plugin/plugin.json` and each marketplace entry share one version. The validator fails when they differ. Record changes in `CHANGELOG.md`.
+`package.json`, `.claude-plugin/plugin.json` and the marketplace entry share one version. The validator fails when they differ. Record changes in `CHANGELOG.md`.
