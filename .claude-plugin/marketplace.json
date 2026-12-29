@@ -17,17 +17,6 @@
       "source": "./",
       "category": "database",
       "homepage": "https://github.com/meilisearch/agent-skills"
-    },
-    {
-      "name": "meilisearch-engine-mcp",
-      "description": "Connects Claude Code to the MCP server built into Meilisearch 1.54+ (read-only: list, describe and search indexes). Set MEILISEARCH_URL and MEILISEARCH_API_KEY before enabling it.",
-      "version": "0.1.0",
-      "author": {
-        "name": "Meilisearch"
-      },
-      "source": "./plugins/meilisearch-engine-mcp",
-      "category": "database",
-      "homepage": "https://github.com/meilisearch/agent-skills/tree/main/plugins/meilisearch-engine-mcp"
     }
   ]
 }

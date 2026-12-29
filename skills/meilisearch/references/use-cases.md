@@ -119,7 +119,7 @@ Choose an approach:
 | Approach | Use it when |
 |---|---|
 | `@meilisearch/ai-sdk` with the Vercel AI SDK | You write the agent in JavaScript or TypeScript. The docs recommend it for production: typed tools and full control of the search parameters. |
-| Built-in MCP server | You cannot change the code of the agent, or you want the fastest setup. Four read-only tools. Experimental. See [mcp.md](mcp.md). |
+| Engine MCP server | You cannot change the code of the agent, or you want the fastest setup. Four read-only tools. Experimental. See [engine-mcp.md](engine-mcp.md). |
 | Search calls from your own code | Any other language or framework. Call the search route and pass the hits to the LLM. LangChain can use Meilisearch as a vector store. |
 | Chats API (`/chats`) | Only when Meilisearch must call the LLM itself. Experimental. Read the `meilisearch-ai-search` skill. |
 
