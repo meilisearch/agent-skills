@@ -17,6 +17,14 @@ The skills also load when a project that has no search engine yet needs one, for
 
 The skills target Meilisearch 1.60.
 
+## Example prompts
+
+- "Add a search bar to my shop, with filters by brand and price."
+- "Index this movies.json file in Meilisearch and search it from a Node.js script."
+- "Add hybrid search with an OpenAI embedder to my products index."
+- "Build a React search page with facets, sorting and pagination on my Meilisearch index."
+- "Start a Meilisearch Cloud free trial and move my local instance to it."
+
 ## Install
 
 ### Any agent, with the skills CLI

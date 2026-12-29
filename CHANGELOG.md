@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Plugin listing: `plugin.json` gives the documentation, support and privacy policy links, and the README has example prompts.
+
 ## 0.1.3
 
 - `meilisearch`: the admin key is read without `jq` with Node.js alone, instead of `curl` piped to `node`. `meilisearch-cloud`: the migration summary gives its two steps in two sentences. The Claude plugin directory reported both passages as commands that download and run code.
