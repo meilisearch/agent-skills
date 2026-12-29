@@ -1,12 +1,15 @@
 {
   "name": "meilisearch",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Skills for building with Meilisearch: indexing, settings, search, filters, API keys and tenant tokens, AI-powered and conversational search, search UIs, and Meilisearch Cloud management.",
   "author": {
     "name": "Meilisearch"
   },
   "homepage": "https://github.com/meilisearch/agent-skills",
   "repository": "https://github.com/meilisearch/agent-skills",
+  "documentationUrl": "https://www.meilisearch.com/docs",
+  "supportUrl": "https://discord.meilisearch.com",
+  "privacyPolicyUrl": "https://www.meilisearch.com/privacy-policy",
   "license": "MIT",
   "keywords": ["meilisearch", "search", "hybrid-search", "vector-search", "instantsearch", "skills"]
 }
