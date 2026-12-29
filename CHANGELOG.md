@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- README: the "Repository layout" section is removed, because the `plugin` branch does not hold these folders (see the layout in `AGENTS.md`). The Meilisearch Cloud MCP announcement no longer tells the reader to add a server.
+
 ## 0.1.0
 
 - First skills: `meilisearch`, `meilisearch-ai-search`, `meilisearch-frontend` and `meilisearch-cloud`, checked against Meilisearch 1.60.
