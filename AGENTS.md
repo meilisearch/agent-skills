@@ -40,3 +40,7 @@ Writing style: short sentences, active voice, one idea per sentence, tables for 
 ## Versions
 
 `package.json`, `.claude-plugin/plugin.json` and the marketplace entry share one version. The validator fails when they differ. Record changes in `CHANGELOG.md`.
+
+## Plugin branch
+
+The Claude plugin directory follows the `plugin` branch, not `main`. The `.github/workflows/plugin-branch.yml` workflow rebuilds it on each `v*` tag with `.claude-plugin/plugin.json`, `.claude-plugin/icon.png`, `skills/`, `README.md` and `LICENSE` only. Never commit on this branch by hand. Keep `skills/` free of code files, binaries and links to files outside `skills/`: the directory refuses them.

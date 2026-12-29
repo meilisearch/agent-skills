@@ -66,7 +66,7 @@ scripts/validate.mjs              Checks skills against the Agent Skills specifi
 
 ## Contributing
 
-Corrections and new skills are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+Corrections and new skills are welcome. Read [CONTRIBUTING.md](https://github.com/meilisearch/agent-skills/blob/main/CONTRIBUTING.md) first.
 
 ## License
 
