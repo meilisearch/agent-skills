@@ -21,8 +21,14 @@ jobs:
         env:
           REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
         run: |
+          version=$(jq -r .version .claude-plugin/plugin.json)
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The tag $GITHUB_REF_NAME does not match the version $version of plugin.json. See the Releasing section of CONTRIBUTING.md."
+            exit 1
+          fi
           git clone --quiet --branch plugin --single-branch "$REMOTE" out \
             || git init --quiet --initial-branch plugin out
+          published=$(jq -r .version out/.claude-plugin/plugin.json 2>/dev/null || true)
           find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           mkdir out/.claude-plugin
           cp .claude-plugin/plugin.json .claude-plugin/icon.png out/.claude-plugin/
@@ -32,6 +38,11 @@ jobs:
           if git diff --cached --quiet; then
             echo "The plugin branch is up to date."
             exit 0
+          fi
+          # Installed copies compare versions to find an update.
+          if [ "$version" = "$published" ]; then
+            echo "::error::The plugin files changed but the version is still $version. Raise the version first. See the Releasing section of CONTRIBUTING.md."
+            exit 1
           fi
           git -c user.name="github-actions[bot]" \
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
