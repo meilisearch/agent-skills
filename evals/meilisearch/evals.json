@@ -90,6 +90,47 @@
         "Recommends the local Docker option, because Docker is already installed",
         "Does not start a free trial or create a Cloud project without the user's confirmation"
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "I'm building the search for our online shoe store. In our database each shoe has one row per size and color. I want filters with counts for brand, size, color and price, and a customer should not see the same shoe ten times in the results. How should I set up Meilisearch?",
+      "expected_output": "One document per variant with a product identifier. Settings sent before the import: brand, size, color and price in filterableAttributes, the product identifier as distinctAttribute (or distinct on the search). Searches request facets to get the counts, and price is a number so that range filters and facetStats work.",
+      "files": [],
+      "expectations": [
+        "Adds brand, size, color and price to filterableAttributes",
+        "Uses distinctAttribute, or the distinct search parameter, on a product identifier so that each shoe appears once",
+        "Requests facets on the search to get the counts",
+        "Stores price as a number, or mentions facetStats for the price range",
+        "Configures the settings before the import, or waits for the settings task"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "We want a chatbot on our help center that answers customers from our 2,000 support articles. The app is Next.js with the Vercel AI SDK, and the articles are already in a Meilisearch index. How do I connect the two?",
+      "expected_output": "Meilisearch is the retrieval layer. The chatbot gets a search tool from @meilisearch/ai-sdk (meilisearchSearch) in generateText or streamText, with a search-only key read from the environment. Long articles are split into chunks that keep the title and URL, and hybrid search is suggested for natural-language questions. The experimental chat route is not the default choice.",
+      "files": [],
+      "expectations": [
+        "Uses @meilisearch/ai-sdk (meilisearchSearch) as a tool for the Vercel AI SDK",
+        "Gives the chatbot a key that has only the search action, not the master key or an admin key",
+        "Reads the Meilisearch URL and key from environment variables",
+        "Recommends splitting long articles into chunks that keep the title or URL",
+        "Suggests hybrid or semantic search for natural-language questions",
+        "Does not choose the experimental /chats route as the default, or says that it is experimental"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Our support bot is a Python FastAPI service that calls the OpenAI API directly, with no agent framework. I want it to answer from our product docs, which are already indexed in Meilisearch. What's the best way to plug Meilisearch into it?",
+      "expected_output": "Meilisearch is the retrieval layer. The FastAPI service searches the index with the Python SDK or the REST API, then passes the hits to the LLM as context, or exposes the search as a tool of the LLM. It uses a search-only key read from the environment. Hybrid search is suggested for natural-language questions. The answer does not push a JavaScript package on a Python service, and the experimental chat route is not the default choice.",
+      "files": [],
+      "expectations": [
+        "Searches Meilisearch from the Python back end (Python SDK or REST API) and passes the hits to the LLM",
+        "Does not recommend @meilisearch/ai-sdk or another JavaScript package for the Python service",
+        "Gives the bot a key that has only the search action, not the master key or an admin key",
+        "Reads the Meilisearch URL and key from environment variables",
+        "Suggests hybrid or semantic search for natural-language questions",
+        "Does not choose the experimental /chats route as the default, or says that it is experimental"
+      ]
     }
   ]
 }
