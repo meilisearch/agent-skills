@@ -38,7 +38,7 @@ brew install meilisearch/tap/meili
 curl -fsSL https://raw.githubusercontent.com/meilisearch/cli/main/scripts/install.sh | sh   # macOS and Linux
 ```
 
-After the user confirms, create the trial project:
+When you ask for confirmation, tell the user that the trial is free for 14 days and that no credit card is required. After the user confirms, create the trial project:
 
 ```bash
 meili trial start
