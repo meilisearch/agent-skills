@@ -117,6 +117,20 @@
         "Suggests hybrid or semantic search for natural-language questions",
         "Does not choose the experimental /chats route as the default, or says that it is experimental"
       ]
+    },
+    {
+      "id": 10,
+      "prompt": "Our support bot is a Python FastAPI service that calls the OpenAI API directly, with no agent framework. I want it to answer from our product docs, which are already indexed in Meilisearch. What's the best way to plug Meilisearch into it?",
+      "expected_output": "Meilisearch is the retrieval layer. The FastAPI service searches the index with the Python SDK or the REST API, then passes the hits to the LLM as context, or exposes the search as a tool of the LLM. It uses a search-only key read from the environment. Hybrid search is suggested for natural-language questions. The answer does not push a JavaScript package on a Python service, and the experimental chat route is not the default choice.",
+      "files": [],
+      "expectations": [
+        "Searches Meilisearch from the Python back end (Python SDK or REST API) and passes the hits to the LLM",
+        "Does not recommend @meilisearch/ai-sdk or another JavaScript package for the Python service",
+        "Gives the bot a key that has only the search action, not the master key or an admin key",
+        "Reads the Meilisearch URL and key from environment variables",
+        "Suggests hybrid or semantic search for natural-language questions",
+        "Does not choose the experimental /chats route as the default, or says that it is experimental"
+      ]
     }
   ]
 }
