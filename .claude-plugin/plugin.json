@@ -8,7 +8,7 @@
   "homepage": "https://github.com/meilisearch/agent-skills",
   "repository": "https://github.com/meilisearch/agent-skills",
   "documentationUrl": "https://www.meilisearch.com/docs",
-  "supportUrl": "https://github.com/meilisearch/agent-skills/issues",
+  "supportUrl": "https://discord.meilisearch.com",
   "privacyPolicyUrl": "https://www.meilisearch.com/privacy-policy",
   "license": "MIT",
   "keywords": ["meilisearch", "search", "hybrid-search", "vector-search", "instantsearch", "skills"]
