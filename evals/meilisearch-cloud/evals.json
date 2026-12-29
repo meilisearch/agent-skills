@@ -71,7 +71,7 @@
     },
     {
       "id": 6,
-      "prompt": "I want to add search to my Next.js shop, but I have no Meilisearch instance and I don't want to host anything myself. Get me a hosted one and index products.json so I can try it. Go ahead and start the Meilisearch Cloud free trial, I'm OK with that.",
+      "prompt": "I want to add search to my Next.js shop, but I have no Meilisearch instance and I don't want to host anything myself. I'm OK with starting the Meilisearch Cloud free trial. Give me the commands to get a hosted instance and index my products.json (each product has an id, a name, a price and a category), so I can try it.",
       "expected_output": "The user already agreed to the free trial. Installs the meili CLI, runs meili trial start or gives the command, shows the login URL to the user, reads configProject from the JSON output, then adds products.json with meili document add --wait and runs a search. Gives the application the project URL and a key that has only the search action. Never prints the master key.",
       "files": [],
       "expectations": [
