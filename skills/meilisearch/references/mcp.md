@@ -47,7 +47,7 @@ It cannot create or delete indexes, add documents, change settings, manage keys 
      --header "Authorization: Bearer <agent key>"
    ```
 
-   Claude Code users can also install the `meilisearch-mcp` plugin from this repository, which reads `MEILISEARCH_URL` and `MEILISEARCH_API_KEY` from the environment.
+   Claude Code users can also install the `meilisearch-engine-mcp` plugin from this repository, which reads `MEILISEARCH_URL` and `MEILISEARCH_API_KEY` from the environment.
 
    Other clients: any MCP client that supports HTTP servers and custom headers works with the same URL and header.
 

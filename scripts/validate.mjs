@@ -182,7 +182,7 @@ const skillNames = readdirSync(skillsDir, { withFileTypes: true })
 
 for (const name of skillNames) checkEvals(name);
 checkPlugins();
-for (const file of ["README.md", "AGENTS.md", "CONTRIBUTING.md", path.join("plugins", "meilisearch-mcp", "README.md")]) {
+for (const file of ["README.md", "AGENTS.md", "CONTRIBUTING.md", path.join("plugins", "meilisearch-engine-mcp", "README.md")]) {
   if (existsSync(path.join(root, file))) checkRelativeLinks(path.join(root, file));
 }
 
