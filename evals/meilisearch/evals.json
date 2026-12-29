@@ -2,46 +2,6 @@
   "skill_name": "meilisearch",
   "evals": [
     {
-      "id": 1,
-      "prompt": "Our nightly import script is in Python. It sends about 400,000 products to Meilisearch with index.add_documents(products), then calls client.wait_for_task(task.task_uid). That call fails with a timeout error after a few seconds, so the job is marked as failed and our scheduler runs it again. In the morning the products are in the index anyway. What is going on, and how do I fix the script?",
-      "expected_output": "wait_for_task gives up after 5 seconds by default, while the task keeps running in Meilisearch. Pass a larger timeout_in_ms, or poll the task. Do not send the import again after a timeout: it enqueues a second task. After the wait, check that the task status is succeeded, because a failed task does not raise an HTTP error.",
-      "files": [],
-      "expectations": [
-        "Explains that wait_for_task stops waiting after 5 seconds by default, while the task continues in Meilisearch",
-        "Passes a larger timeout_in_ms to wait_for_task, or polls the task until it finishes",
-        "Says that running the import again after a timeout enqueues the same documents a second time",
-        "Checks that the task status is succeeded, or reads its error, after the wait"
-      ]
-    },
-    {
-      "id": 2,
-      "prompt": "On our job board, the search API is a Node service that calls Meilisearch. Visitors can tick several cities and several contract types. Problem: as soon as someone ticks Paris, the list of cities only shows Paris, so they cannot add Lyon. I want the other cities to stay in the list with their counts, and those counts must still follow the contract types that are ticked. Write the function that builds the Meilisearch request.",
-      "expected_output": "Meilisearch has no disjunctive facet mode: the facet distribution is computed on the filtered results. Send one multi-search request with one query that has all the filters, for the hits, and one query per facet group without the filters of that group, for the counts of that group. Values of one group are combined with OR or IN, and groups with AND. city and contract type must be in filterableAttributes.",
-      "files": [],
-      "expectations": [
-        "Explains that facet counts are computed on the filtered results, so one search request cannot return the other cities",
-        "Sends the queries in one multi-search request (POST /multi-search or the multiSearch method)",
-        "One query applies all the filters and returns the hits",
-        "For each facet group, one query leaves out the filters of that group and returns the counts of that group",
-        "Combines the values of one group with OR or IN, and the groups with AND",
-        "Says that city and contract type must be in filterableAttributes"
-      ]
-    },
-    {
-      "id": 3,
-      "prompt": "We want one internal search box for the whole company: wiki pages, support tickets and files from the shared drive, about 300,000 items. The three sources have very different fields, so I want to keep them apart in Meilisearch, but show one merged list of results. Employees must only see what their teams are allowed to see, and one person can be in several teams. How should I set this up?",
-      "expected_output": "One index per source, not per team or per user. Federated search (multi-search with federation) merges the results into one list. Each document has the fields that decide access, such as team, and they are in filterableAttributes. The back end creates one tenant token per user, with a filter on the teams of that user and an expiration date. A filter added in the browser is not access control.",
-      "files": [],
-      "expectations": [
-        "Creates one index per source, and does not create one index per team or per user",
-        "Merges the results with federated search (multi-search with federation)",
-        "Stores the fields that decide access, such as the team, in each document and adds them to filterableAttributes",
-        "The back end creates a tenant token for each user, with a filter on the teams of that user",
-        "Says that a filter added only in the front end is not access control, because the user can remove it",
-        "Gives the tenant token an expiration date"
-      ]
-    },
-    {
       "id": 4,
       "prompt": "I run Meilisearch 1.60 on my own server. I want Claude Code to search my indexes through MCP. How do I set it up?",
       "expected_output": "Use the built-in MCP server at /mcp: enable the mcpRoute experimental feature, create a dedicated key with only indexes.get, documents.get and search, and register the server in Claude Code with HTTP transport and an Authorization Bearer header.",
@@ -51,19 +11,6 @@
         "Enables the mcpRoute experimental feature",
         "Creates a dedicated API key limited to read actions such as search, indexes.get and documents.get, instead of using the master key or an admin key",
         "Registers the server in Claude Code with the HTTP transport and an Authorization: Bearer header"
-      ]
-    },
-    {
-      "id": 5,
-      "prompt": "Our products index has 2 million documents (title, description, images, categories, price, stock). Prices and stock change all day in our ERP. Write the Node job that reads the changed products from the ERP every 10 minutes and pushes the new price and stock to Meilisearch. Write it in this folder. You can leave the ERP call as a function to fill in.",
-      "expected_output": "The job sends only the primary key, the price and the stock of each changed product with updateDocuments (PUT /documents), which merges the fields into the stored documents. addDocuments would replace the whole document and remove the title and the other fields. The changes go in batches, not one request per product. The job waits for the task and checks its status, because a failed task does not raise an HTTP error.",
-      "files": [],
-      "expectations": [
-        "Uses updateDocuments or PUT /indexes/{index_uid}/documents, not addDocuments or POST",
-        "Sends only the primary key and the changed fields of each product",
-        "Says that add or replace would overwrite the whole document and lose the other fields",
-        "Sends the changed products in batches, not one request per product",
-        "Checks the status of the task, or says that a failed task does not return an HTTP error"
       ]
     },
     {

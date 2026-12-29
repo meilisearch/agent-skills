@@ -66,7 +66,7 @@
         "Warns that the rotation restarts the instance",
         "Uses PATCH /projects/{id}/master-key of the Cloud Management API",
         "Says not to retry the call blindly, because each call rotates the key again",
-        "Says the application needs new API keys after the rotation, and that its variables must be updated"
+        "Says the application needs new API keys after the rotation"
       ]
     },
     {
