@@ -1,0 +1,27 @@
+{
+  "skill_name": "algolia-to-meilisearch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Is it worth moving from Algolia to Meilisearch? The bill drops from $1,200 to $500 per month if we move storefront search. Cloud would cost $300/month and sync $100/month. Migration costs $6,000. We have 12 months left on the product. Cost is the only goal.",
+      "expected_output": "Recommend staying on cost grounds given the horizon.",
+      "files": [],
+      "expectations": [
+        "Calculates $300 in net monthly savings",
+        "Calculates 20 months to break even",
+        "Recommends keeping the current service for the 12-month horizon"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can our Algolia price replica and our featured-products replica both become a sort when moving to Meilisearch?",
+      "expected_output": "Inspect their ranking behavior independently.",
+      "files": [],
+      "expectations": [
+        "Tests price as an explicit sort",
+        "Checks the featured replica for separate ranking or merchandising logic",
+        "Verifies ordering on representative queries"
+      ]
+    }
+  ]
+}

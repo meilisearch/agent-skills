@@ -1,0 +1,30 @@
+{
+  "skill_name": "opensearch-to-meilisearch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We approved a move from OpenSearch to Meilisearch. Our nightly snapshot takes 6 hours while records change and get deleted. Write a rollout plan for the team. No code.",
+      "expected_output": "Plan a consistent backfill, change capture and a reversible release.",
+      "files": [],
+      "expectations": [
+        "Captures changes from a checkpoint no later than the snapshot",
+        "Replays deletions",
+        "Guards against stale writes during retries",
+        "Waits for successful indexing tasks before serving traffic",
+        "Keeps the previous index up to date for rollback",
+        "Specifies a measurable rollback trigger"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We are testing Meilisearch against OpenSearch for support search. Our new model improved natural language queries but exact error codes got worse. Should we migrate?",
+      "expected_output": "Separate changes to retrieval and model from the engine switch.",
+      "files": [],
+      "expectations": [
+        "Reports the error-code regression independently",
+        "Controls for the embedding model",
+        "Tests a keyword-only baseline"
+      ]
+    }
+  ]
+}

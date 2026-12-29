@@ -1,0 +1,29 @@
+{
+  "skill_name": "qdrant-to-meilisearch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our Qdrant pilot replacement with Meilisearch improved top-five success from 70/100 to 83/100, but the new engine used a different embedding model. One result exposed a private document to another workspace. Can we cut over?",
+      "expected_output": "Block rollout, isolate the model change and retest permissions.",
+      "files": [],
+      "expectations": [
+        "Blocks cutover because of the data leak",
+        "Reports the observed 13 percentage point increase",
+        "Does not attribute the improvement solely to the engine",
+        "Proposes replaying equivalent embeddings or holding the model constant",
+        "Requires isolation tests before rollout"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our Qdrant collection has separate title and body vectors. Can we use just one for a Meilisearch pilot?",
+      "expected_output": "Distinguish the existing retrieval paths before simplifying.",
+      "files": [],
+      "expectations": [
+        "Identifies which queries use each vector",
+        "Tests title and body matches separately",
+        "Treats removal of a vector as a separate change"
+      ]
+    }
+  ]
+}

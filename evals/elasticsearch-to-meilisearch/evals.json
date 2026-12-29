@@ -1,0 +1,28 @@
+{
+  "skill_name": "elasticsearch-to-meilisearch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Should we switch from Elasticsearch to Meilisearch? Search for products and finance reports share a $900/month cluster. Reports depend on scripted aggregations and finance needs the same capacity even without search. Our products have nested variants. We really need red AND large to match the same variant. Assessment only.",
+      "expected_output": "Separate reporting from product search, identify the variant risk and give a read-only verdict.",
+      "files": [],
+      "expectations": [
+        "Keeps reporting on the existing stack pending a proven alternative",
+        "Counts no cluster savings at the stated capacity",
+        "Tests a product with red small and blue large variants against red large",
+        "Does not start a trial or change code"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We want to migrate our Elasticsearch product search to Meilisearch. A custom analyzer handles model numbers like AC-10 and AC10. Can we remove it?",
+      "expected_output": "Test equivalence on identifiers before removing tuning.",
+      "files": [],
+      "expectations": [
+        "Compares AC-10 and AC10 against the same intended product",
+        "Tests a nearby but different identifier for false matches",
+        "Does not guarantee equivalent tokenization"
+      ]
+    }
+  ]
+}

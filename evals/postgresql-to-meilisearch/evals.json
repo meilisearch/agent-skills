@@ -1,0 +1,29 @@
+{
+  "skill_name": "postgresql-to-meilisearch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We use PostgreSQL full-text search. Our proof of concept must stay on the laptop, no Cloud. Every customer can only see their own tickets. How should I compare Meilisearch and roll back if it goes wrong?",
+      "expected_output": "Keep PostgreSQL authoritative, test isolation and plan a reversible local pilot.",
+      "files": [],
+      "expectations": [
+        "Uses a local test instance without starting a trial",
+        "Retains PostgreSQL as the source of truth",
+        "Tests cross-tenant access",
+        "Checks propagation of deletes or permission changes",
+        "Provides a way to return reads to the old search path"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We want to replace PostgreSQL search with Meilisearch. Only ticket rows emit events, but search includes the organization name and depends on membership. What can go wrong?",
+      "expected_output": "Identify invalidation and authorization gaps.",
+      "files": [],
+      "expectations": [
+        "Covers organization renames without ticket updates",
+        "Tests revoked membership during sync lag",
+        "Keeps PostgreSQL authoritative"
+      ]
+    }
+  ]
+}
