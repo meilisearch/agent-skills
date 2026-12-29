@@ -47,7 +47,7 @@ How grading works:
 - Each expectation passes only with quoted evidence.
 - Read the failing verdicts in `grading.json` before acting on a score. A strict grader or an ambiguous expectation can fail a valid answer.
 
-A full run of every skill starts about 160 agent sessions and as many grader sessions on the Claude Code account of the person who runs it. With Sonnet, that is about 11 US dollars of usage. An AI agent must ask the developer before it starts a run.
+A full run of every skill starts about 130 agent sessions and as many grader sessions on the Claude Code account of the person who runs it. With Sonnet, that is about 10 US dollars of usage. An AI agent must ask the developer before it starts a run.
 
 ## Writing good evals
 
@@ -56,3 +56,4 @@ A full run of every skill starts about 160 agent sessions and as many grader ses
 - Make each expectation a single statement that can be checked as true or false.
 - Do not require one design when several are valid. Say in the prompt what the user wants, or accept each valid option in the expectation.
 - Cover the mistakes agents make without the skill. Those are the reason the skill exists. An eval that passes as often without the skill as with it measures nothing: replace it with a harder case.
+- The exception is an eval that checks what the skills must not do, such as replacing a search engine that is already in place. It passes without the skills, so read only its "with" results.
