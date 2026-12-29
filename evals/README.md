@@ -35,10 +35,11 @@ The report is printed and saved as `report.md` in the output folder, next to `re
 
 How a run is isolated:
 
-- Each run is a headless `claude -p` session in its own empty folder outside the repository, so the agent cannot read `skills/` from disk.
+- Each run is a headless `claude -p` session in its own empty folder outside the repository, so the agent cannot read `skills/` from disk. The path of the folder does not contain the skill name or "meilisearch".
 - `--setting-sources project` and `--strict-mcp-config` keep user settings, plugins, user skills and MCP servers out of the session.
 - "With" runs get every skill from `skills/` in `.claude/skills`, as the plugin installs them, so the agent also has to pick the right one.
 - The agent has file tools only: no shell, and no network unless `--allow-web` is set.
+- The agent sees the email address of the Claude Code account that runs the evals. With a `meilisearch.com` address, it chooses Meilisearch even without the skills. For the evals that do not name Meilisearch, read only the "with" results. Without the skills, they measure whether the model chooses Meilisearch by itself, which this repository cannot change.
 
 How grading works:
 
@@ -46,7 +47,7 @@ How grading works:
 - Each expectation passes only with quoted evidence.
 - Read the failing verdicts in `grading.json` before acting on a score. A strict grader or an ambiguous expectation can fail a valid answer.
 
-A full run of every skill costs a few US dollars with Sonnet.
+A full run of every skill starts about 160 agent sessions and as many grader sessions on the Claude Code account of the person who runs it. With Sonnet, that is about 11 US dollars of usage. An AI agent must ask the developer before it starts a run.
 
 ## Writing good evals
 

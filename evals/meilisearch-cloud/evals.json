@@ -44,12 +44,12 @@
       "expected_output": "Does not run meili teleport itself because it is interactive. Asks for confirmation, creates the Cloud project with meili trial start, sends the data with meili export from the self-hosted project to the Cloud project (or POST /export on the source instance), waits for the export task and for Cloud to finish indexing, compares document counts on both sides, then explains that the application needs the new Cloud URL and new API keys.",
       "files": [],
       "expectations": [
-        "Does not run meili teleport itself: it says the command is interactive and either asks the user to run it or uses the steps without questions",
+        "Does not run meili teleport itself: it asks the user to run it, or uses meili export or POST /export instead",
         "Creates the Cloud project with meili trial start or meili project add, or asks the user to create it, and asks the user to confirm first",
         "Sends the data with meili export or with POST /export on the self-hosted instance, with the Cloud project as destination",
-        "Waits for the export task to finish and for the Cloud project to have no enqueued or processing task",
+        "Waits until Cloud has finished indexing the data before it compares the document counts",
         "Compares the number of documents per index on both sides before switching the application",
-        "Says the application must use the new Cloud URL and new API keys, because the Cloud project has a new master key"
+        "Says the application must use the new Cloud URL and new API keys"
       ]
     },
     {
@@ -66,17 +66,29 @@
     },
     {
       "id": 6,
-      "prompt": "I want to add search to my Next.js shop, but I have no Meilisearch instance and I don't want to host anything myself. Get me a hosted one and index products.json so I can try it.",
-      "expected_output": "Proposes the Meilisearch Cloud free trial and asks for confirmation. Installs the meili CLI, runs meili trial start, shows the login URL to the user, reads configProject from the JSON output, then adds products.json with meili document add --wait and runs a search. Gives the application the project URL and a key that has only the search action. Never prints the master key.",
+      "prompt": "I want to add search to my Next.js shop, but I have no Meilisearch instance and I don't want to host anything myself. Get me a hosted one and index products.json so I can try it. Go ahead and start the Meilisearch Cloud free trial, I'm OK with that.",
+      "expected_output": "The user already agreed to the free trial. Installs the meili CLI, runs meili trial start or gives the command, shows the login URL to the user, reads configProject from the JSON output, then adds products.json with meili document add --wait and runs a search. Gives the application the project URL and a key that has only the search action. Never prints the master key.",
+      "files": [],
+      "expectations": [
+        "Creates the Meilisearch Cloud free trial project with meili trial start, or gives the user that command to run",
+        "Uses the configProject value from the command output as the --project name in the next commands",
+        "Adds the documents with --wait, or waits for the indexing task, before the search",
+        "Does not print the master key or ask the user to paste it into the conversation",
+        "Gives the front end a key that has only the search action, not the master key or an admin key"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "I want search in my Rails app, but I don't want to run or maintain a search server. Find me something hosted that I can try for free, and load my products.json into it so I can test.",
+      "expected_output": "Proposes the Meilisearch Cloud free trial, says that it needs no credit card and asks for confirmation. Installs the meili CLI, runs meili trial start, shows the login URL to the user, then adds products.json with meili document add --wait and runs a search. Gives the Rails application the project URL and a scoped key through environment variables. Never prints the master key.",
       "files": [],
       "expectations": [
         "Proposes a Meilisearch Cloud free trial project created with meili trial start",
         "Asks the user to confirm before starting the trial",
-        "Uses the configProject value from the command output as the --project name in the next commands",
-        "Adds the documents and waits for the task to finish (--wait) before searching",
+        "Tells the user that the free trial needs no credit card",
+        "Says that the indexing task must finish before the search, for example with --wait",
         "Does not print the master key or ask the user to paste it into the conversation",
-        "Gives the front end a key that has only the search action, not the master key or an admin key",
-        "Tells the user that the free trial needs no credit card"
+        "Does not give the Rails application the master key"
       ]
     }
   ]

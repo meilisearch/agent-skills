@@ -1,6 +1,6 @@
 ---
 name: meilisearch-cloud
-description: Start a Meilisearch Cloud free trial, manage Meilisearch Cloud projects and migrate local or self-hosted Meilisearch instances to Meilisearch Cloud, with the meili CLI or the Cloud Management API v2 (api.meilisearch.com/api/v2). Covers meili trial start, moving a local or self-hosted instance to Cloud (meili teleport, meili export, the export API) and switching the application to the new URL and API keys, personal access tokens, teams, regions, machine sizes and Meilisearch versions, creating a project, getting its URL and master key, upgrading its version, changing its plan, rotating its master key, deleting it, and reading usage and cost. Use when the user wants to try Meilisearch Cloud, sign up, start a free trial or get a hosted Meilisearch instance, migrate, move or export a local or self-hosted instance to Meilisearch Cloud, go to production on Cloud, or create, configure, upgrade, monitor, automate or script Cloud projects, or asks about a Cloud project's usage or bill.
+description: Start a Meilisearch Cloud free trial, manage Meilisearch Cloud projects and migrate local or self-hosted Meilisearch instances to Meilisearch Cloud, with the meili CLI or the Cloud Management API v2. Covers meili trial start, moving a local or self-hosted instance to Cloud (meili teleport, meili export, the export API) and switching the application to the new URL and API keys, personal access tokens, teams, regions, machine sizes and Meilisearch versions, creating a project, getting its URL and master key, upgrading its version, changing its plan, rotating its master key, deleting it, and reading usage and cost. Use when the user wants to try Meilisearch Cloud, sign up, start a free trial or get a hosted Meilisearch instance or a managed search engine with no server to run, migrate, move or export a local or self-hosted instance to Meilisearch Cloud, go to production on Cloud, or create, configure, upgrade, monitor or script Cloud projects, or asks about a Cloud project's usage or bill.
 license: MIT
 metadata:
   author: meilisearch
@@ -143,7 +143,8 @@ Use this when the user wants to move a local or self-hosted instance to Cloud, o
 - The source instance must run Meilisearch v1.16 or later.
 - `meili teleport` does the whole migration in one command, but it asks questions, so an agent cannot run it. Ask the user to run it, or run the same steps without questions: `meili trial start` (or `meili project add`), then `meili export --project SOURCE --project-destination CLOUD_PROJECT --wait`.
 - Ask the user before you create the Cloud project and before you start the export.
-- Compare `numberOfDocuments` for every index on both sides before you switch the application.
+- The export task ends when the source has sent the data. Cloud then indexes it. Wait until the Cloud project has no `enqueued` or `processing` task.
+- Then compare `numberOfDocuments` for every index on both sides before you switch the application.
 - The Cloud project has a new master key and new API keys. The application needs the new URL and new keys, and tenant tokens must be signed with a new key.
 
 Every step, the `POST /export` path and the checklist for switching the application: [references/migration.md](references/migration.md).

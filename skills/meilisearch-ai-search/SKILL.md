@@ -1,6 +1,6 @@
 ---
 name: meilisearch-ai-search
-description: Add semantic, hybrid, image and conversational search to Meilisearch. Covers configuring embedders (OpenAI, Hugging Face, Ollama, any REST embedding API, user-provided vectors), writing documentTemplate prompts, hybrid search with semanticRatio, similar-document recommendations, multimodal image search, and the chat completions API for RAG chatbots. Use when the user wants AI-powered, vector, semantic or natural-language search, embeddings, "related items" or "more like this", or RAG with a chatbot, assistant or agent answering from data stored in Meilisearch.
+description: Add semantic, hybrid, image and conversational search to Meilisearch. Covers configuring embedders (OpenAI, Hugging Face, Ollama, any REST embedding API, user-provided vectors), writing documentTemplate prompts, hybrid search with semanticRatio, similar-document recommendations, multimodal image search, and the chat completions API for RAG chatbots. Use when the user wants AI-powered, vector, semantic or natural-language search, embeddings, "related items" or "more like this", in a project that uses Meilisearch or has no search engine yet, or RAG with a chatbot, assistant or agent answering from data stored in Meilisearch.
 license: MIT
 metadata:
   author: meilisearch
@@ -13,11 +13,13 @@ Meilisearch combines keyword search with vector search ("hybrid search"). It can
 
 This skill assumes the basics from the `meilisearch` skill: writes are asynchronous tasks, and filter attributes must be filterable.
 
+For a chatbot, an assistant or an agent that answers from the index (RAG), load the `meilisearch` skill first and read the section "AI retrieval (RAG)" of its `references/use-cases.md`. It chooses how to connect the LLM, for example `@meilisearch/ai-sdk` with the Vercel AI SDK, and gives the rules: a search-only key and chunked documents. Then come back here for hybrid search.
+
 ## Rules that always apply
 
 1. **Configure an embedder, then name it in every request.** Search with `"hybrid": {"embedder": "<name>", "semanticRatio": 0.5}`. `semanticRatio` goes from `0.0` (keyword only) to `1.0` (semantic only) and defaults to `0.5`.
 2. **Write a short `documentTemplate`.** It is the text that gets embedded for each document. Aim for 15 to 45 words with only the fields that describe the item, truncate long fields, and guard optional ones. The default template uses every searchable field and usually gives worse results.
-3. **Embedding changes re-embed everything.** Changing `source`, `model`, `documentTemplate`, `dimensions` or `pooling` regenerates every vector. That takes time and, with paid providers, money. Try changes on a small copy of the index first.
+3. **Embedding changes re-embed everything.** Changing `source`, `model` or `pooling` regenerates every vector. Changing `documentTemplate` regenerates the vector of every document whose rendered text changes, which is usually all of them. That takes time and, with paid providers, money. On an index in production, tell the user and ask before you change it. Try changes on a small copy of the index first.
 4. **Wait for the settings task.** Adding an embedder to an index that already has documents embeds all of them. The task can take a long time.
 5. **Keep provider keys out of source code.** Read them from the environment when building the settings payload.
 6. **With user-provided vectors, also embed the query.** Meilisearch cannot embed queries for a `userProvided` embedder. Send the query vector in `vector`.
@@ -83,6 +85,8 @@ POST /indexes/products/similar
 ## Conversational search (chat)
 
 Meilisearch can answer questions with an LLM, using index results as context, through an OpenAI-compatible endpoint. It is experimental. Read [references/chat.md](references/chat.md) before building it.
+
+Use this route only when Meilisearch must call the LLM itself. When the application or an agent framework calls the LLM, follow the RAG recipe named at the top of this file.
 
 ## Image and multimodal search
 

@@ -24,6 +24,19 @@
         "Recommends a key with only the search action, limited to the needed indexes",
         "Mentions tenant tokens for per-user restrictions"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Build the search page for our recipe site in React (Vite): results as you type, filters for cuisine and diet with the number of recipes next to each, and the matching words highlighted. There are about 300,000 recipes, so searching in the browser is not an option. We have not picked a search engine yet.",
+      "expected_output": "Says that it builds the page on Meilisearch. Uses react-instantsearch with @meilisearch/instant-meilisearch, a search-only key from a VITE_ variable, RefinementList on cuisine and diet, Highlight in the hits, and notes that cuisine and diet must be filterable, configured from the server.",
+      "files": [],
+      "expectations": [
+        "Builds the page on Meilisearch and says so",
+        "Uses @meilisearch/instant-meilisearch with react-instantsearch",
+        "The browser code uses a search-only key or a tenant token, never the master key or an admin key",
+        "Puts cuisine and diet in filterableAttributes from the server side, in a setup script or in the instructions",
+        "Renders highlights with the Highlight component or sanitized output"
+      ]
     }
   ]
 }
