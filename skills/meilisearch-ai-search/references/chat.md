@@ -23,7 +23,7 @@ Meilisearch can answer questions with an LLM. It searches the indexes, passes th
 
    The model uses `description` to decide which index to search, so write it for the model. `searchParameters` accepts `hybrid`, `limit`, `sort`, `distinct`, `matchingStrategy`, `attributesToSearchOn` and `rankingScoreThreshold`. A low `limit` (3 to 5) and a `semanticRatio` of 0.6 to 0.8 suit conversational queries.
 
-3. **Configure a workspace**, which holds the LLM connection and prompts:
+3. **Configure a workspace**, which holds the LLM connection and prompts. On a self-hosted instance, choose its name (`support` in this example). A Meilisearch Cloud project has one workspace, named `cloud`: use `/chats/cloud` in every call.
 
    ```json
    PATCH /chats/support/settings
@@ -53,7 +53,7 @@ With the OpenAI SDK:
 import OpenAI from "openai";
 
 const openai = new OpenAI({
-  baseURL: `${process.env.MEILISEARCH_URL}/chats/support`,
+  baseURL: `${process.env.MEILISEARCH_URL}/chats/support`, // on Meilisearch Cloud: /chats/cloud
   apiKey: process.env.MEILISEARCH_CHAT_KEY,
 });
 

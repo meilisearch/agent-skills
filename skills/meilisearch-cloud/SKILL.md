@@ -107,8 +107,10 @@ A `200` with `{id, name, email}` means the token works.
    curl -s -X POST https://api.meilisearch.com/api/v2/projects \
      -H "Authorization: Bearer $MEILISEARCH_CLOUD_TOKEN" \
      -H "Content-Type: application/json" \
-     --data '{"name": "shop-staging", "teamId": "<teamId>", "resourceId": "<resourceId>"}'
+     --data '{"name": "shop-staging", "teamId": <teamId>, "resourceId": <resourceId>}'
    ```
+
+   `teamId` and `resourceId` are integers. Send them without quotes.
 
    The `201` response has `status: "creating"`, `url: null` and the `masterKey`. Store the master key in a secret store right away.
 
@@ -126,7 +128,7 @@ Project names are 3 to 40 characters and unique within a team. Retrying a create
 | Read the master key | `GET /projects/{id}/master-key` | Team owner or organization owner only |
 | Rename | `PATCH /projects/{id}` with `{"name": "..."}` | |
 | Upgrade Meilisearch | `PATCH /projects/{id}/version` with `{"version": "v1.60.2"}` | Needs status `running`. No downgrades. Status becomes `updating`. Upgrade staging first. |
-| Change plan or size | `PATCH /projects/{id}/plan` with `{"resourceId": "..."}` | Team or organization owner only. Same region only. Status becomes `changing_plan`. |
+| Change plan or size | `PATCH /projects/{id}/plan` with `{"resourceId": <resourceId>}` (an integer) | Team or organization owner only. Same region only. Status becomes `changing_plan`. |
 | Rotate master key | `PATCH /projects/{id}/master-key` | Restarts the instance. The old key and **every API key derived from it** stop working, and tenant tokens with them. Never retry blindly: each call rotates again. After an uncertain result, read the current key. |
 | Delete | `DELETE /projects/{id}` | Terminates the project and its data. Team or organization owner only. |
 | Daily usage | `GET /projects/{id}/usage?from=2026-11-01&to=2026-11-30` | Up to 93 days. Runtime, storage, bandwidth, documents, searches, chat tokens. |

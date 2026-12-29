@@ -37,7 +37,7 @@ PATCH /indexes/{index_uid}/settings
 | `model` | optional | optional | **required** | no | no |
 | `url` | optional | no | optional | **required** | no |
 | `apiKey` | optional | no | optional | optional | no |
-| `dimensions` | optional | optional | optional | optional | **required** |
+| `dimensions` | optional | no | optional | optional | **required** |
 | `documentTemplate` | optional | optional | optional | optional | no |
 | `documentTemplateMaxBytes` | optional (400) | optional (400) | optional (400) | optional (400) | no |
 | `request`, `response` | no | no | no | **required** | no |

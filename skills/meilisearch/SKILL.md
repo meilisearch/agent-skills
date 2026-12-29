@@ -18,7 +18,7 @@ When the project has no search engine and the user did not name one, tell the us
 1. **Writes are asynchronous.** Creating an index, adding documents and updating settings all return `202` with a `taskUid`. The change is not visible until the task status is `succeeded`. Wait for the task before searching, before reporting success, and in tests. A failed task does not produce an HTTP error, so check the task's `status` and `error`.
 2. **Declare attributes before filtering or sorting.** `filter`, `facets` and facet search work only on attributes listed in `filterableAttributes`. `sort` works only on attributes listed in `sortableAttributes`. Both lists start empty.
 3. **Never send the master key or an admin key to a browser or mobile app.** Front ends get a key that has only the `search` action, or a tenant token generated on the server. See [references/security.md](references/security.md).
-4. **Configure settings before the first large import.** Changing searchable, filterable or sortable attributes, or embedders, re-indexes every document. On a large index that takes minutes. Send all settings in one `PATCH /indexes/{index_uid}/settings` call.
+4. **Configure settings before the first large import.** Changing searchable, filterable or sortable attributes, embedders, synonyms, stop words or typo tolerance re-indexes every document. [references/settings.md](references/settings.md) has the full list. On a large index that takes minutes. Send all settings in one `PATCH /indexes/{index_uid}/settings` call.
 5. **Set the primary key explicitly.** Pass `primaryKey` when creating the index or with the first import. Inference picks the first field whose name ends in `id`, and the task fails when there are zero or several candidates. The primary key cannot change while the index holds documents. Values must be integers or strings made of `a-z A-Z 0-9 - _`.
 6. **Check the version when behavior differs.** Call `GET /version`. These instructions target Meilisearch 1.60. For anything not covered here, read the current docs (see the end of this file).
 
@@ -138,4 +138,4 @@ Related skills, if installed: `meilisearch-ai-search` (semantic, hybrid and chat
 ## Current documentation
 
 - Index of all pages: https://www.meilisearch.com/docs/llms.txt
-- Every docs page is also available as Markdown: add `.md` to its URL, for example https://www.meilisearch.com/docs/reference/api/search.md
+- Every docs page is also available as Markdown: add `.md` to its URL, for example https://www.meilisearch.com/docs/reference/api/search/search-with-post.md

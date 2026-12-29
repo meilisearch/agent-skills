@@ -101,7 +101,7 @@ Documents store coordinates in `_geo`:
 
 - Add `_geo` to `filterableAttributes` to filter by location and to `sortableAttributes` to sort by distance. Both re-index the documents.
 - Within a radius in meters: `"filter": "_geoRadius(45.472735, 9.184019, 2000)"`
-- Within a rectangle: `"filter": "_geoBoundingBox([45.49, 9.17], [45.46, 9.20])"`
+- Within a rectangle: `"filter": "_geoBoundingBox([45.49, 9.20], [45.46, 9.17])"`. The top right corner comes first, then the bottom left corner. Swapped longitudes do not fail: they select a box that goes around the Earth the other way.
 - Within a polygon: `_geoPolygon([lat, lng], [lat, lng], [lat, lng], ...)`
 - Nearest first: `"sort": ["_geoPoint(48.8561446, 2.2978204):asc"]`. Each hit then has `_geoDistance` in meters.
 - An invalid `_geo` value fails the whole import with `invalid_document_geo_field`.
@@ -140,7 +140,7 @@ With `federation`, the hits are merged into one ranked list:
 
 ## Docs
 
-- Search API: https://www.meilisearch.com/docs/reference/api/search.md
+- Search API: https://www.meilisearch.com/docs/reference/api/search/search-with-post.md
 - Filter expressions: https://www.meilisearch.com/docs/capabilities/filtering_sorting_faceting/advanced/filter_expression_syntax.md
 - Facet search: https://www.meilisearch.com/docs/reference/api/facet-search/search-for-facet-values.md
 - Geosearch: https://www.meilisearch.com/docs/capabilities/geo_search/getting_started.md
