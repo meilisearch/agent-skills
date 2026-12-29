@@ -1,6 +1,14 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## Unreleased
+
+- Added standalone migration skills for Elasticsearch, Algolia, OpenSearch, Typesense, PostgreSQL, MongoDB Atlas Search, Pinecone and Qdrant. Each assesses the potential gains, guides a Cloud or local pilot and plans a reversible rollout.
+
+## 0.1.1
+
+- README: the "Repository layout" section is removed, because the `plugin` branch does not hold these folders (see the layout in `AGENTS.md`). The Meilisearch Cloud MCP announcement no longer tells the reader to add a server.
+
+## 0.1.0
 
 - First skills: `meilisearch`, `meilisearch-ai-search`, `meilisearch-frontend` and `meilisearch-cloud`, checked against Meilisearch 1.60.
 - Claude Code marketplace with the `meilisearch` plugin (skills). The README announces the Meilisearch Cloud MCP server as coming soon.
@@ -23,4 +31,3 @@
 - `meilisearch`: new reference files for search analytics on Meilisearch Cloud (click and conversion events) and for version upgrades (Meilisearch Cloud, self-hosted with `--upgrade-db`, rollback). The skill now points to the Laravel, Rails, Symfony, Strapi and Drupal integrations, explains how to store dates for filters and sorting, and gives the limit of 10 query words.
 - `meilisearch-cloud`: a version upgrade pauses search and indexing for a few seconds. The skill now says so.
 - `meilisearch`: a user who says that Docker is installed has not asked for a local instance. The agent still presents the Meilisearch Cloud free trial first. `meilisearch-cloud`: the upgrade row says to poll until the project is `running` again. The free trial eval now asks for the commands, because an eval session has no shell and no `products.json`.
-- Added standalone migration skills for Elasticsearch, Algolia, OpenSearch, Typesense, PostgreSQL, MongoDB Atlas Search, Pinecone and Qdrant. Each assesses the potential gains, guides a Cloud or local pilot and plans a reversible rollout.

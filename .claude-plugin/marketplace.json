@@ -10,7 +10,7 @@
     {
       "name": "meilisearch",
       "description": "Skills for building with Meilisearch: indexing, settings, search, filters, API keys and tenant tokens, AI-powered and conversational search, search UIs, migration assessments, and Meilisearch Cloud management.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Meilisearch"
       },
