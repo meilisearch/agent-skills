@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- `meilisearch` and `meilisearch-cloud`: the two install scripts piped to a shell are replaced with a link to their documentation page. The Claude plugin directory flags a command that downloads and runs code, and can refuse the version.
+
 ## 0.1.1
 
 - README: the "Repository layout" section is removed, because the `plugin` branch does not hold these folders (see the layout in `AGENTS.md`). The Meilisearch Cloud MCP announcement no longer tells the reader to add a server.
