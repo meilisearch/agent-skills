@@ -48,20 +48,11 @@ Copy a folder from [skills/](skills/) into your agent's skills folder. For Claud
 
 ### Meilisearch Cloud MCP (coming soon)
 
-A hosted MCP server for Meilisearch Cloud is coming soon. You add one URL to your MCP client and sign in with your Meilisearch Cloud account: there is no API key to copy. An agent can then manage the projects of the account and work with their indexes, documents, settings and search.
+A hosted MCP server for Meilisearch Cloud is coming soon. You sign in with your Meilisearch Cloud account: there is no API key to copy. An agent can then manage the projects of the account and work with their indexes, documents, settings and search.
 
 ### Engine MCP
 
 Meilisearch 1.54 and later include an MCP server, which lets an agent list, inspect and search the indexes of one instance. It is experimental and read-only. The `meilisearch` skill explains the setup: see [engine-mcp.md](skills/meilisearch/references/engine-mcp.md).
-
-## Repository layout
-
-```text
-skills/                           One folder per skill: SKILL.md plus optional references/
-.claude-plugin/                   Claude Code marketplace and plugin manifests
-evals/                            Test prompts and expectations for each skill
-scripts/validate.mjs              Checks skills against the Agent Skills specification
-```
 
 ## Contributing
 
