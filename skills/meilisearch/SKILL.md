@@ -100,6 +100,16 @@ results = index.search("star wars", {
 
 Other SDKs follow the same steps. Look up their method names in the docs instead of guessing.
 
+When the project uses one of these frameworks, use its integration. It keeps the index in sync with the database, so do not write the sync code by hand. Read the guide before you write code.
+
+| Framework | Integration | Guide |
+|---|---|---|
+| Laravel | Laravel Scout with `meilisearch/meilisearch-php` | https://www.meilisearch.com/docs/getting_started/frameworks/laravel.md |
+| Ruby on Rails | `meilisearch-rails` gem | https://www.meilisearch.com/docs/getting_started/frameworks/rails.md |
+| Symfony | `meilisearch/search-bundle` | https://www.meilisearch.com/docs/getting_started/frameworks/symfony.md |
+| Strapi v4 | `strapi-plugin-meilisearch` | https://www.meilisearch.com/docs/getting_started/frameworks/strapi.md |
+| Drupal | `drupal/meilisearch` module (alpha) | https://www.meilisearch.com/docs/getting_started/frameworks/drupal.md |
+
 ## What are you building?
 
 Identify the use case before you choose settings. When the request does not say it, infer it from the data or ask the user. [references/use-cases.md](references/use-cases.md) has one recipe per use case: what to configure first, the pitfalls and what to read next.
@@ -132,6 +142,8 @@ Read only the one the task needs:
 - [references/settings.md](references/settings.md): every index setting with its default, ranking rules, typo tolerance, synonyms
 - [references/security.md](references/security.md): master key, API keys, tenant tokens, multi-tenancy
 - [references/mcp.md](references/mcp.md): connecting an AI agent to an instance through the built-in MCP server
+- [references/analytics.md](references/analytics.md): search analytics on Meilisearch Cloud, click and conversion events, click-through and conversion rates
+- [references/upgrade.md](references/upgrade.md): upgrading Meilisearch to a new version, on Meilisearch Cloud and on a self-hosted instance, and rolling back
 
 Related skills, if installed: `meilisearch-ai-search` (semantic, hybrid and chat search), `meilisearch-frontend` (search UIs), `meilisearch-cloud` (free trial, managing Cloud projects, and migrating a local or self-hosted instance to Meilisearch Cloud).
 
