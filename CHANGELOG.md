@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- README: new section that lists the services the skills contact.
+
 ## 0.1.4
 
 - Plugin listing: `plugin.json` gives the documentation, support and privacy policy links, and the README has example prompts.
