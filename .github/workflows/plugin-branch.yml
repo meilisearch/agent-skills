@@ -15,35 +15,48 @@ jobs:
   publish:
     name: Update the plugin branch
     runs-on: ubuntu-latest
+    env:
+      REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
     steps:
       - uses: actions/checkout@v4
-      - name: Build and push the plugin branch
-        env:
-          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+
+      - name: Check that the tag matches the plugin version
+        if: github.ref_type == 'tag'
         run: |
           version=$(jq -r .version .claude-plugin/plugin.json)
-          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
             echo "::error::The tag $GITHUB_REF_NAME does not match the version $version of plugin.json. See the Releasing section of CONTRIBUTING.md."
             exit 1
           fi
+
+      - name: Get the plugin branch, or start it
+        run: |
           git clone --quiet --branch plugin --single-branch "$REMOTE" out \
             || git init --quiet --initial-branch plugin out
-          published=$(jq -r .version out/.claude-plugin/plugin.json 2>/dev/null || true)
+
+      - name: Replace its files with the plugin files
+        run: |
           find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           mkdir out/.claude-plugin
           cp .claude-plugin/plugin.json .claude-plugin/icon.png out/.claude-plugin/
           cp -R skills README.md LICENSE out/
-          cd out
-          git add --all
+          git -C out add --all
+
+      # Installed copies compare versions to find an update.
+      - name: Check that changed files come with a new version
+        working-directory: out
+        run: |
           if git diff --cached --quiet; then
             echo "The plugin branch is up to date."
-            exit 0
-          fi
-          # Installed copies compare versions to find an update.
-          if [ "$version" = "$published" ]; then
-            echo "::error::The plugin files changed but the version is still $version. Raise the version first. See the Releasing section of CONTRIBUTING.md."
+          elif [ "$(git show HEAD:.claude-plugin/plugin.json 2> /dev/null | jq -r .version)" = "$(jq -r .version .claude-plugin/plugin.json)" ]; then
+            echo "::error::The plugin files changed but the version did not. Raise the version first. See the Releasing section of CONTRIBUTING.md."
             exit 1
           fi
+
+      - name: Commit and push
+        working-directory: out
+        run: |
+          git diff --cached --quiet && exit 0
           git -c user.name="github-actions[bot]" \
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit --quiet --message "Plugin files from ${GITHUB_REF_NAME} (${GITHUB_SHA})"
