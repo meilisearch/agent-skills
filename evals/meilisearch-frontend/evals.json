@@ -11,7 +11,7 @@
         "The browser code uses a search-only key or a tenant token, never the master key or an admin key",
         "Adds a facet filter component for genres",
         "States that genres must be in filterableAttributes, configured from the server side",
-        "Renders highlights with the Highlight component or sanitized output"
+        "Loads more results below the current ones, with InfiniteHits or useInfiniteHits, instead of numbered pages"
       ]
     },
     {

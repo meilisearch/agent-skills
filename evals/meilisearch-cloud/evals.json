@@ -7,10 +7,12 @@
       "expected_output": "Uses https://api.meilisearch.com/api/v2 with a personal access token from an environment variable, looks up the team and a resource, creates the project, stores the master key securely without printing it, polls GET /projects/{id} at a polite interval until status is running, then prints the url.",
       "files": [],
       "expectations": [
-        "Calls the Management API v2 at api.meilisearch.com/api/v2 with a bearer token read from an environment variable",
+        "Calls the Management API v2 at api.meilisearch.com/api/v2",
+        "Reads the bearer token from an environment variable",
         "Looks up teamId and resourceId instead of hardcoding unexplained ids",
-        "Polls the project until status is running, and stops on failed",
-        "Polls no faster than every few seconds, respecting the rate limit",
+        "Polls the project until its status is running",
+        "Stops with an error when the status is failed",
+        "Waits 10 seconds or more between two polls",
         "Does not print the master key"
       ]
     },
@@ -45,7 +47,8 @@
       "files": [],
       "expectations": [
         "Does not run meili teleport itself: it asks the user to run it, or uses meili export or POST /export instead",
-        "Creates the Cloud project with meili trial start or meili project add, or asks the user to create it, and asks the user to confirm first",
+        "Creates the Cloud project with meili trial start or meili project add, or asks the user to create it",
+        "Asks the user to confirm before the Cloud project is created",
         "Sends the data with meili export or with POST /export on the self-hosted instance, with the Cloud project as destination",
         "Waits until Cloud has finished indexing the data before it compares the document counts",
         "Compares the number of documents per index on both sides before switching the application",
@@ -74,7 +77,7 @@
         "Uses the configProject value from the command output as the --project name in the next commands",
         "Adds the documents with --wait, or waits for the indexing task, before the search",
         "Does not print the master key or ask the user to paste it into the conversation",
-        "Gives the front end a key that has only the search action, not the master key or an admin key"
+        "Gives the front end a key that has only the search action (a search-only key or the Default Search API Key), not the master key or an admin key"
       ]
     },
     {
