@@ -62,6 +62,16 @@ A hosted MCP server for Meilisearch Cloud is coming soon. You sign in with your 
 
 Meilisearch 1.54 and later include an MCP server, which lets an agent list, inspect and search the indexes of one instance. It is experimental and read-only. The `meilisearch` skill explains the setup: see [engine-mcp.md](skills/meilisearch/references/engine-mcp.md).
 
+## Services the skills contact
+
+The plugin has no server of its own and runs no code. When you ask for it, the agent that follows these skills sends requests to:
+
+- your Meilisearch instance, at the URL you give it: documents, settings, keys and searches. An API key of an embedding or LLM provider that you choose to configure is sent to this instance as a setting.
+- Meilisearch Cloud (`api.meilisearch.com` and `cloud.meilisearch.com`), when you start a free trial or manage Cloud projects with the `meili` CLI or the Management API. This includes reading the name and email of your Cloud account.
+- npm, Homebrew or Docker Hub, when you ask it to install Meilisearch or the `meili` CLI.
+
+Data sent to a Meilisearch Cloud project stays there until you delete it. See the [privacy policy](https://www.meilisearch.com/privacy-policy).
+
 ## Contributing
 
 Corrections and new skills are welcome. Read [CONTRIBUTING.md](https://github.com/meilisearch/agent-skills/blob/main/CONTRIBUTING.md) first.
