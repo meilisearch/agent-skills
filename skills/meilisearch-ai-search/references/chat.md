@@ -70,7 +70,60 @@ for await (const chunk of stream) {
 
 Other OpenAI-compatible clients, such as the Vercel AI SDK's OpenAI provider, work with the same base URL and key.
 
-Meilisearch can also send extra tool calls during the stream: `_meiliSearchProgress` (which searches are running), `_meiliSearchSources` (the documents used, for citations) and `_meiliAppendConversationMessage` (messages to keep in the history). Declare them as tools in the request to receive them. See the docs for their format.
+## Sources and follow-up questions
+
+The endpoint is stateless. Send the full `messages` history with each request.
+
+Meilisearch sends extra tool calls in the stream, but only for the tools that the request declares in `tools`:
+
+| Tool | Arguments | Use |
+|---|---|---|
+| `_meiliSearchProgress` | `call_id`, `function_name`, `function_parameters` | Show which search is running. |
+| `_meiliSearchSources` | `call_id`, `documents` | Show the documents used for the answer. They contain only the displayed attributes: check that the fields you show, such as the URL, are in `displayedAttributes`. |
+| `_meiliAppendConversationMessage` | `role`, `content`, `tool_calls`, `tool_call_id` | Push the arguments object into `messages` before the next request. Without it, follow-up questions lose the results of earlier searches. |
+
+```js
+const tools = [
+  {
+    type: "function",
+    function: {
+      name: "_meiliSearchSources",
+      description: "Provides sources of the search",
+      parameters: {
+        type: "object",
+        properties: {
+          call_id: { type: "string" },
+          documents: { type: "array", items: { type: "object" } },
+        },
+        required: ["call_id", "documents"],
+        additionalProperties: false,
+      },
+      strict: true,
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "_meiliAppendConversationMessage",
+      description: "Append a new message to the conversation based on what happened internally",
+      parameters: {
+        type: "object",
+        properties: {
+          role: { type: "string" },
+          content: { type: "string" },
+          tool_calls: { type: ["array", "null"] },
+          tool_call_id: { type: ["string", "null"] },
+        },
+        required: ["role", "content", "tool_calls", "tool_call_id"],
+        additionalProperties: false,
+      },
+      strict: true,
+    },
+  },
+];
+```
+
+Pass `tools` in the request. The arguments of a tool call arrive in several chunks: concatenate `delta.tool_calls[].function.arguments` by `index`, and parse the JSON when the stream ends. The docs page below has a complete example.
 
 ## Cost and safety
 

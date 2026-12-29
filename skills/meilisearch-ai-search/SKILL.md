@@ -1,6 +1,6 @@
 ---
 name: meilisearch-ai-search
-description: Add semantic, hybrid, image and conversational search to Meilisearch. Covers configuring embedders (OpenAI, Hugging Face, Ollama, any REST embedding API, user-provided vectors), writing documentTemplate prompts, hybrid search with semanticRatio, similar-document recommendations, multimodal image search, and the chat completions API for RAG chatbots. Use when the user wants AI-powered, vector, semantic or natural-language search, embeddings, "related items" or "more like this", in a project that uses Meilisearch or has no search engine yet, or RAG with a chatbot, assistant or agent answering from data stored in Meilisearch.
+description: Add semantic, hybrid, image and conversational search to Meilisearch. Covers configuring embedders (OpenAI, Hugging Face, Ollama, any REST embedding API, user-provided vectors), writing documentTemplate prompts, hybrid search with semanticRatio, similar-document recommendations, multimodal image search, and the chat completions API for RAG chatbots. Use when the user wants AI-powered, vector, semantic or natural-language search, embeddings, "related items" or "more like this", in a project that uses Meilisearch or has no search engine yet, or RAG with a chatbot, assistant or agent answering from data stored in Meilisearch. Also use before changing the embedder, the documentTemplate or binary quantization of an index that already has embeddings.
 license: MIT
 metadata:
   author: meilisearch
@@ -23,6 +23,7 @@ For a chatbot, an assistant or an agent that answers from the index (RAG), load 
 4. **Wait for the settings task.** Adding an embedder to an index that already has documents embeds all of them. The task can take a long time.
 5. **Keep provider keys out of source code.** Read them from the environment when building the settings payload.
 6. **With user-provided vectors, also embed the query.** Meilisearch cannot embed queries for a `userProvided` embedder. Send the query vector in `vector`.
+7. **Binary quantization cannot be undone.** `binaryQuantized: true` makes the vectors much smaller, but Meilisearch discards the full-precision vectors. To go back, create a new embedder without it and embed every document again. Tell the user and ask before you enable it. The quality loss is small with 1500 dimensions or more, and noticeable under 512.
 
 ## Set up hybrid search (OpenAI example)
 

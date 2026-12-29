@@ -45,7 +45,7 @@ PATCH /indexes/{index_uid}/settings
 | `pooling` | no | optional | no | no | no |
 | `revision` | no | optional | no | no | no |
 
-All sources also accept `binaryQuantized` (smaller vectors, lower precision) and `distribution` (to calibrate scores).
+All sources also accept `binaryQuantized` (1-bit vectors: smaller, faster, less precise, and irreversible once enabled) and `distribution` (to calibrate scores).
 
 For `openAi`, if `apiKey` is missing, Meilisearch reads `MEILI_OPENAI_API_KEY` or `OPENAI_API_KEY` from its own environment. `dimensions` can shorten `text-embedding-3-*` vectors.
 
@@ -120,6 +120,7 @@ Follow the multimodal guide below for fragment syntax. It differs by provider.
 ## Docs
 
 - Embedder settings: https://www.meilisearch.com/docs/reference/api/settings/update-embedders.md
+- Binary quantization: https://www.meilisearch.com/docs/capabilities/hybrid_search/advanced/binary_quantization.md
 - OpenAI embedder: https://www.meilisearch.com/docs/capabilities/hybrid_search/how_to/configure_openai_embedder.md
 - User-provided embeddings: https://www.meilisearch.com/docs/capabilities/hybrid_search/how_to/search_with_user_provided_embeddings.md
 - Multimodal image search: https://www.meilisearch.com/docs/capabilities/hybrid_search/how_to/image_search_with_multimodal.md

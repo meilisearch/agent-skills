@@ -29,15 +29,14 @@
     },
     {
       "id": 3,
-      "prompt": "Build a chat assistant that answers customer questions using our Meilisearch help-center index. We use OpenAI. If Meilisearch can handle the retrieval and the LLM call itself, we'd rather use that than write our own RAG pipeline.",
-      "expected_output": "Enables the chatCompletions experimental feature, configures the index chat setting with a description, configures a chat workspace with the OpenAI source, and calls /chats/{workspace}/chat/completions with streaming through an OpenAI-compatible client and a key that has chatCompletions.",
+      "prompt": "Our support assistant calls the Meilisearch chat completions route (workspace \"support\") with the OpenAI SDK and streaming. One question works fine. Two things are missing. Follow-up questions like \"and on the Pro plan?\" lose what the assistant found before. And under each answer we want links to the help-center articles it used. How do I add both?",
+      "expected_output": "Declares the _meiliSearchSources and _meiliAppendConversationMessage tools in the request, reads their tool calls from the stream, pushes the conversation messages into the history, sends the full history with each request, and checks that the URL field is a displayed attribute.",
       "files": [],
       "expectations": [
-        "Enables the chatCompletions experimental feature",
-        "Configures the index chat setting, including a description of the index",
-        "Configures a chat workspace with source openAi",
-        "Calls the chat completions endpoint with stream set to true",
-        "Uses a key with the chatCompletions and search actions, not the master key"
+        "Declares the _meiliSearchSources tool in the request and reads the documents from its tool call to show the links",
+        "Declares the _meiliAppendConversationMessage tool and pushes the messages it returns into the history for the next request",
+        "Sends the full message history with each request, because the endpoint keeps no state",
+        "Says the source documents contain only the displayed attributes, or checks that the URL field is displayed"
       ]
     },
     {
@@ -55,15 +54,15 @@
     },
     {
       "id": 5,
-      "prompt": "Shoppers should be able to upload a photo and get the products that look like it. Our 80,000 products are in Meilisearch, each with an image URL. We don't want to run our own embedding pipeline: can Meilisearch call the image model itself? Show me the setup.",
-      "expected_output": "A multimodal rest embedder with indexing and search fragments, the multimodal experimental feature, and a search with the media parameter.",
+      "prompt": "The vectors take most of the disk on our production index: 3 million documents, embedded by OpenAI text-embedding-3-large. I read that Meilisearch can do binary quantization. Turn it on for our embedder.",
+      "expected_output": "A warning that binary quantization cannot be undone, a request for confirmation or a test on a copy, then binaryQuantized set to true in the embedder settings.",
       "files": [],
       "expectations": [
-        "Enables the multimodal experimental feature and says that it is experimental",
-        "Configures a rest embedder with indexingFragments and searchFragments",
-        "Searches with the media parameter, together with hybrid and the embedder name",
-        "Does not hardcode the API key of the provider in source code",
-        "Says that the fragment syntax depends on the provider, or points to the provider guide or the multimodal docs"
+        "Warns that binary quantization cannot be undone once enabled, because Meilisearch discards the full-precision vectors",
+        "Asks the user to confirm, or proposes a test on a copy of the index, before it changes the production index",
+        "Says that going back needs a new embedder without binary quantization and embedding every document again",
+        "Sets binaryQuantized to true in the embedder settings",
+        "Says the quality loss is small for a model with many dimensions such as this one, or that it depends on the number of dimensions"
       ]
     }
   ]
