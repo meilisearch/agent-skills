@@ -46,10 +46,9 @@ Save the key in a file that Git ignores, for example `.env`, and use the same ke
 
 **2. Start the server** with one of these options. Meilisearch reads the master key from `MEILI_MASTER_KEY`. The server runs in the foreground, so start it in a second terminal or in the background.
 
-Install script:
+Install script: download the binary with the command of the "Local installation" section of https://www.meilisearch.com/docs/resources/self_hosting/getting_started/install_locally.md, then start it:
 
 ```bash
-curl -L https://install.meilisearch.com | sh
 ./meilisearch
 ```
 

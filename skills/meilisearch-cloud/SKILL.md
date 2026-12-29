@@ -35,8 +35,9 @@ Install the CLI with one of these commands:
 ```bash
 npm install -g @meilisearch/cli        # needs Node.js 22 or later
 brew install meilisearch/tap/meili
-curl -fsSL https://raw.githubusercontent.com/meilisearch/cli/main/scripts/install.sh | sh   # macOS and Linux
 ```
+
+Without Node.js and Homebrew, on macOS or Linux, use the install script of the CLI quick start: https://www.meilisearch.com/docs/getting_started/cli.md
 
 When you ask for confirmation, tell the user that the trial is free for 14 days and that no credit card is required. After the user confirms, create the trial project:
 
