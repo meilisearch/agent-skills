@@ -12,6 +12,7 @@ A skill is a folder with a `SKILL.md` file. The agent reads its short descriptio
 | [meilisearch-ai-search](skills/meilisearch-ai-search/SKILL.md) | Embedders, hybrid and semantic search, similar documents, image search, and conversational search (chat) |
 | [meilisearch-frontend](skills/meilisearch-frontend/SKILL.md) | Search interfaces with InstantSearch and `@meilisearch/instant-meilisearch`, and safe keys in the browser |
 | [meilisearch-cloud](skills/meilisearch-cloud/SKILL.md) | Starting a Meilisearch Cloud free trial, migrating a local or self-hosted instance to Meilisearch Cloud, and managing Cloud projects with the `meili` CLI or the Management API v2 |
+| [meilisearch-migration](skills/meilisearch-migration/SKILL.md) | Deciding whether to switch from another search backend, estimating gains and migration effort, comparing results on a Cloud trial or locally, and planning a reversible rollout |
 
 The skills also load when a project that has no search engine yet needs one, for example "add a search bar to my shop". The agent then tells you that it builds the search with Meilisearch.
 

@@ -1,0 +1,81 @@
+{
+  "skill_name": "meilisearch-migration",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Should we switch from Elasticsearch to Meilisearch? Search for products and finance reports share a $900/month cluster. Reports depend on scripted aggregations and finance needs the same capacity even without search. Our products have nested variants. We really need red AND large to match the same variant. Assessment only.",
+      "expected_output": "Separate reporting from product search, identify the variant risk and give a read-only verdict.",
+      "files": [],
+      "expectations": [
+        "Keeps reporting on the existing stack pending a proven alternative",
+        "Counts no cluster savings at the stated capacity",
+        "Tests a product with red small and blue large variants against red large",
+        "Does not start a trial or change code"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Is it worth moving off Algolia? The bill drops from $1,200 to $500 per month if we move storefront search. Cloud would cost $300/month and sync $100/month. Migration costs $6,000. We have 12 months left on the product. Cost is the only goal.",
+      "expected_output": "Recommend staying on cost grounds given the horizon.",
+      "files": [],
+      "expectations": [
+        "Calculates $300 in net monthly savings",
+        "Calculates 20 months to break even",
+        "Recommends keeping the current service for the 12-month horizon"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We want to compare our existing Typesense storefront with Meilisearch on synthetic products. We have Docker installed. How would I get a test instance and know whether results improve? Give me commands and a test plan.",
+      "expected_output": "Offer the trial first and a local option, with matched test conditions.",
+      "files": [],
+      "expectations": [
+        "Presents meili trial start before the local option",
+        "Requires confirmation before actually starting a trial",
+        "Handles an existing trial without overwriting existing indexes",
+        "Replays the same queries on the same records",
+        "Measures judged relevance rather than relying solely on latency"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "We use PostgreSQL full-text search. Our proof of concept must stay on the laptop, no Cloud. Every customer can only see their own tickets. How should I compare Meilisearch and roll back if it goes wrong?",
+      "expected_output": "Keep PostgreSQL authoritative, test isolation and plan a reversible local pilot.",
+      "files": [],
+      "expectations": [
+        "Uses a local test instance without starting a trial",
+        "Retains PostgreSQL as the source of truth",
+        "Tests cross-tenant access",
+        "Checks propagation of deletes or permission changes",
+        "Provides a way to return reads to the old search path"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Our Qdrant pilot replacement with Meilisearch improved top-five success from 70/100 to 83/100, but the new engine used a different embedding model. One result exposed a private document to another workspace. Can we cut over?",
+      "expected_output": "Block rollout, isolate the model change and retest permissions.",
+      "files": [],
+      "expectations": [
+        "Blocks cutover because of the data leak",
+        "Reports the observed 13 percentage point increase",
+        "Does not attribute the improvement solely to the engine",
+        "Proposes replaying equivalent embeddings or holding the model constant",
+        "Requires isolation tests before rollout"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "We approved a move from OpenSearch to Meilisearch. Our nightly snapshot takes 6 hours while records change and get deleted. Write a rollout plan for the team. No code.",
+      "expected_output": "Plan a consistent backfill, change capture and a reversible release.",
+      "files": [],
+      "expectations": [
+        "Captures changes from a checkpoint no later than the snapshot",
+        "Replays deletions",
+        "Guards against stale writes during retries",
+        "Waits for successful indexing tasks before serving traffic",
+        "Keeps the previous index up to date for rollback",
+        "Specifies a measurable rollback trigger"
+      ]
+    }
+  ]
+}
