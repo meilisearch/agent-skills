@@ -35,7 +35,7 @@ The report is printed and saved as `report.md` in the output folder, next to `re
 
 How a run is isolated:
 
-- Each run is a headless `claude -p` session in its own empty folder outside the repository, so the agent cannot read `skills/` from disk.
+- Each run is a headless `claude -p` session in its own empty folder outside the repository, so the agent cannot read `skills/` from disk. The path of the folder does not contain the skill name or "meilisearch".
 - `--setting-sources project` and `--strict-mcp-config` keep user settings, plugins, user skills and MCP servers out of the session.
 - "With" runs get every skill from `skills/` in `.claude/skills`, as the plugin installs them, so the agent also has to pick the right one.
 - The agent has file tools only: no shell, and no network unless `--allow-web` is set.

@@ -157,8 +157,9 @@ async function runAgent(job) {
   const previous = await readJson(join(dir, "meta.json"));
   if (previous && JSON.stringify(previous.key) === JSON.stringify(runKey(job))) return;
   await rm(dir, { recursive: true, force: true });
-  const work = join(dir, "work");
-  await mkdir(work, { recursive: true });
+  await mkdir(dir, { recursive: true });
+  // The agent sees the path of its folder, so the path must not contain the skill name or "meilisearch".
+  const work = await mkdtemp(join(tmpdir(), "eval-run-"));
   if (job.config === "with") await cp(join(ROOT, "skills"), join(work, ".claude", "skills"), { recursive: true });
 
   const started = Date.now();
@@ -168,6 +169,8 @@ async function runAgent(job) {
     "--output-format", "stream-json", "--verbose",
   ];
   const res = await claude(args, { cwd: work });
+  await cp(work, join(dir, "work"), { recursive: true });
+  await rm(work, { recursive: true, force: true });
   await writeFile(join(dir, "transcript.jsonl"), res.stdout);
   if (res.stderr) await writeFile(join(dir, "stderr.txt"), res.stderr);
   const meta = {
