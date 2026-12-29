@@ -1,6 +1,6 @@
 {
   "name": "meilisearch-agent-skills",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Official Meilisearch skills for AI coding agents",
   "license": "MIT",
