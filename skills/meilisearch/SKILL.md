@@ -1,6 +1,6 @@
 ---
 name: meilisearch
-description: Build and debug search with Meilisearch. Covers getting an instance (local install with Docker, Homebrew or the install script, or a Meilisearch Cloud free trial), creating indexes, adding and updating documents, waiting for asynchronous tasks, index settings (searchable, filterable, sortable and displayed attributes, ranking rules, synonyms, typo tolerance), searching with filters, facets, sorting, pagination and geosearch, multi-search and federated search, API keys and tenant tokens, and connecting AI agents through the Meilisearch MCP server. Use whenever code, configuration or questions involve Meilisearch, a Meilisearch SDK (JavaScript, Python, PHP, Ruby, Go, Rust, Java, .NET, Swift, Dart) or the Meilisearch REST API, including "install Meilisearch" or "run Meilisearch locally" requests and "add search" requests in a project that already uses Meilisearch.
+description: Build and debug search with Meilisearch. Covers getting an instance (local install with Docker, Homebrew or the install script, or a Meilisearch Cloud free trial), creating indexes, adding and updating documents, waiting for asynchronous tasks, index settings (searchable, filterable, sortable and displayed attributes, ranking rules, synonyms, typo tolerance), searching with filters, facets, sorting, pagination and geosearch, multi-search and federated search, API keys and tenant tokens, and connecting AI agents through the Meilisearch MCP server. Includes recipes for site and docs search, e-commerce product search, media archives, company knowledge search, RAG and multi-tenant SaaS. Use whenever code, configuration or questions involve Meilisearch, a Meilisearch SDK (JavaScript, Python, PHP, Ruby, Go, Rust, Java, .NET, Swift, Dart) or the Meilisearch REST API, including "install Meilisearch" or "run Meilisearch locally" requests and "add search" requests in a project that already uses Meilisearch.
 license: MIT
 metadata:
   author: meilisearch
@@ -96,6 +96,19 @@ results = index.search("star wars", {
 
 Other SDKs follow the same steps. Look up their method names in the docs instead of guessing.
 
+## What are you building?
+
+Identify the use case before you choose settings. When the request does not say it, infer it from the data or ask the user. [references/use-cases.md](references/use-cases.md) has one recipe per use case: what to configure first, the pitfalls and what to read next.
+
+| Use case | Start with | Then read |
+|---|---|---|
+| Site and app search (website, application, blog, documentation) | Ordered `searchableAttributes`, long pages split into chunks, highlighted extracts | `meilisearch-frontend` skill |
+| E-commerce product search | Filterable and sortable attributes, facets, `distinctAttribute` for product variants, synonyms | `meilisearch-frontend` skill |
+| Media archive search (images, video, audio) | Text metadata first. Search on the media content uses multimodal embedders, which are **experimental** | `meilisearch-ai-search` skill |
+| Company knowledge search | One index per source, federated search, one tenant token per user for access control | [references/security.md](references/security.md) |
+| AI retrieval (RAG), agents and chatbots | A search-only key, chunked documents, hybrid search, and `@meilisearch/ai-sdk` or the MCP server | `meilisearch-ai-search` skill, [references/mcp.md](references/mcp.md) |
+| Multi-tenant SaaS search | One shared index, a tenant field, tenant tokens created on the server | [references/security.md](references/security.md) |
+
 ## When search results look wrong
 
 1. **Did the write succeed?** Call `GET /tasks?indexUids=movies&statuses=failed` and read `error.code` and `error.message`.
@@ -108,6 +121,7 @@ Other SDKs follow the same steps. Look up their method names in the docs instead
 
 Read only the one the task needs:
 
+- [references/use-cases.md](references/use-cases.md): recipes for site and app search, e-commerce, media archives, company knowledge, AI retrieval (RAG) and multi-tenant SaaS
 - [references/install.md](references/install.md): running Meilisearch locally (install script, Homebrew, Docker), master key and environment variables, going to production on Meilisearch Cloud
 - [references/indexing.md](references/indexing.md): documents, primary keys, batching, partial updates, deletes, tasks, zero-downtime reindexing
 - [references/search.md](references/search.md): search parameters, pagination, filter syntax, facets, sorting, geosearch, multi-search and federated search

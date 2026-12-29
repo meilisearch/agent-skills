@@ -1,6 +1,6 @@
 ---
 name: meilisearch-frontend
-description: Build search user interfaces backed by Meilisearch, such as search-as-you-type boxes, result lists, facet filters, sorting, pagination and highlighted matches, with InstantSearch (React, Vue or vanilla JavaScript) through @meilisearch/instant-meilisearch, or with direct calls from the browser. Covers which API key is safe in client code, tenant tokens for per-user results, and safe rendering of highlights. Use when the user wants a search bar, search page, filter sidebar, autocomplete or any client-side search experience that queries Meilisearch.
+description: Build search user interfaces backed by Meilisearch, such as search-as-you-type boxes, result lists, facet filters, sorting, pagination and highlighted matches, with InstantSearch (React, Vue or vanilla JavaScript) through @meilisearch/instant-meilisearch, or with direct calls from the browser. Covers which API key is safe in client code, tenant tokens for per-user results, and safe rendering of highlights. Use when the user wants a search bar, site search, docs search, a product search page, filter sidebar, autocomplete or any client-side search experience that queries Meilisearch.
 license: MIT
 metadata:
   author: meilisearch
